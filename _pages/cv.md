@@ -47,6 +47,7 @@ Skills | 技能
 
 Projects | 项目
 ======
+* [FrameShift-CAD](https://github.com/shushuyang231/frameshift-cad) — executable coordinate-frame interventions for diagnosing text-to-CAD generation
 * [Ambiguous Tool Outcomes Benchmark](https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark) — counterfactual benchmark for LLM agent recovery from ambiguous tool outcomes
 * [Side-Effect Calibration Study](https://github.com/shushuyang231/side-effect-calibration-study) — mutation testing of task-scoped state oracles in software-agent benchmarks
 * [Schema Order Robustness](https://github.com/shushuyang231/schema-order-robustness) — reproducible study of JSON Schema serialization-order robustness in black-box LLM generation
