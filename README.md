@@ -1,12 +1,11 @@
-# shushuyang231.github.io
+# Sun Shengyao (孙圣尧) — Personal Homepage
 
-Academic homepage of Sun Shengyao (孙圣尧), built with the [academicpages](https://github.com/academicpages/academicpages.github.io) Jekyll template and hosted on GitHub Pages.
+Live site: **https://shushuyang231.github.io/**
 
-**Live site:** https://shushuyang231.github.io
+Zero-dependency static personal homepage featuring:
+- Interactive Dynamic Obstacle Avoidance Micro-Benchmark (`VO-Aware` vs `Static APF` vs `Conservative`)
+- Draggable Velocity Obstacle (`VO(A|B)`) Geometry Diagram
+- Selected Projects, GitHub History Archive, and SPEIT French Grammar Notes (`files/*.pdf`)
+- Bilingual Chinese / English toggle and 3 archival paper stocks
 
-## Structure
-
-* `_pages/about.md` — homepage
-* `_pages/cv.md` — CV page
-* `_portfolio/` — project showcase collection
-* `_config.yml` — site and author configuration
+> **Archive note:** The previous Jekyll / AcademicPages version of this site is preserved intact on the `archive-jekyll` branch.

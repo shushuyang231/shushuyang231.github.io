@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="孙圣尧 (Sun Shengyao / shushuyang231) — 上海交通大学巴黎卓越工程师学院二年级本科生，机械与工程学院机器人研究方向课题组，动态避障 Benchmark 基准环境搭建。" />
+  <link rel="icon" type="image/png" href="./images/profile2.png" />
+  <title>孙圣尧 · Sun Shengyao</title>
+  <style>
+    /* ==========================================================================
+       SUN SHENGYAO (shushuyang231) — PERSONAL HOMEPAGE (ARCHIVAL EDITION)
+       Tactile French Engineering Monograph × Distill.pub Interactive Figures
+       3 Archival Paper Stocks · Bespoke Vector Schematics · Zero External Deps
+       ========================================================================== */
+    :root {
+      /* Default Stock: Warm Cotton Paper */
+      --paper: #f8f6f0;
+      --paper-tint: #efece3;
+      --card: #fffefa;
+      --ink: #17191d;
+      --ink-2: #4a515d;
+      --ink-3: #838a96;
+      --rule: rgba(23, 25, 29, 0.095);
+      --rule-strong: rgba(23, 25, 29, 0.19);
+      --grid-fine: rgba(29, 78, 137, 0.042);
+      --grid-major: rgba(29, 78, 137, 0.078);
+
+      --cobalt: #1d4e89;
+      --cobalt-soft: rgba(29, 78, 137, 0.08);
+      --vermilion: #b83b32;
+      --vermilion-soft: rgba(184, 59, 50, 0.09);
+      --brass: #9a6f25;
+      --brass-soft: rgba(154, 111, 37, 0.10);
+      --sage: #1d7466;
+      --sage-soft: rgba(29, 116, 102, 0.09);
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-serif: "Newsreader", "Source Serif 4", "Iowan Old Style", Georgia, "Songti SC", "Noto Serif SC", serif;
+      --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    /* Stock 2: Pale French Cyanotype Blueprint Paper */
+    html[data-stock="blueprint"] {
+      --paper: #f2f6fa;
+      --paper-tint: #e7eff7;
+      --card: #fbfdff;
+      --ink: #122033;
+      --ink-2: #41556e;
+      --ink-3: #788ba3;
+      --rule: rgba(18, 32, 51, 0.10);
+      --rule-strong: rgba(18, 32, 51, 0.20);
+      --grid-fine: rgba(26, 68, 128, 0.055);
+      --grid-major: rgba(26, 68, 128, 0.095);
+      --cobalt: #17468a;
+      --vermilion: #b8422e;
+    }
+
+    /* Stock 3: Archival Warm Sepia Manuscript */
+    html[data-stock="sepia"] {
+      --paper: #f5efe3;
+      --paper-tint: #eae1cf;
+      --card: #fbf8f0;
+      --ink: #231d17;
+      --ink-2: #5a4e42;
+      --ink-3: #8c7e6e;
+      --rule: rgba(35, 29, 23, 0.10);
+      --rule-strong: rgba(35, 29, 23, 0.20);
+      --grid-fine: rgba(120, 86, 46, 0.045);
+      --grid-major: rgba(120, 86, 46, 0.085);
+      --cobalt: #23496d;
+      --vermilion: #a63429;
+      --brass: #8c621b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      position: relative;
+      transition: background-color 0.35s ease;
+    }
+
+    /* Subtle Cotton Paper Fiber Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      pointer-events: none;
+      opacity: 0.028;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    }
+
+    /* Delicate Millimeter Drafting Grid */
+    body.drafting-paper {
+      background-image:
+        linear-gradient(to right, var(--grid-fine) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-fine) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+      background-position: -1px -1px;
+    }
+
+    ::selection {
+      background: rgba(29, 78, 137, 0.16);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      transition: color 0.18s ease;
+    }
+    a:hover {
+      color: var(--vermilion);
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+    }
+
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--cobalt), var(--vermilion));
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 1000;
+      opacity: 0.88;
+    }
+
+    /* Whisper-Quiet Floating Left Folio Rail (Wide Desktop >= 1260px) */
+    .folio-rail {
+      position: fixed;
+      left: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 800;
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-3);
+    }
+    @media (min-width: 1260px) {
+      .folio-rail { display: flex; }
+    }
+    .folio-dot-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ink-3);
+      text-decoration: none !important;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .folio-dot-link::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.2px solid var(--ink-3);
+      background: transparent;
+      transition: all 0.25s var(--ease);
+    }
+    .folio-dot-link:hover, .folio-dot-link.active {
+      color: var(--cobalt);
+    }
+    .folio-dot-link.active::before {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      transform: scale(1.25);
+    }
+
+    /* ==========================================================================
+       TOP HEADER NAVIGATION + ARCHIVAL PAPER STOCK PICKER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem clamp(1.25rem, 4vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink);
+      text-decoration: none !important;
+    }
+
+    /* Engraved Bookplate Avatar Medallion in Top Bar */
+    .monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.25px solid var(--rule-strong);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--paper-tint);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      font-weight: 600;
+      position: relative;
+      transition: all 0.25s var(--ease);
+    }
+    .monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .site-brand:hover .monogram {
+      border-color: var(--cobalt);
+      transform: scale(1.06);
+      box-shadow: 0 2px 10px rgba(29, 78, 137, 0.22);
+    }
+
+    .brand-title { font-size: 0.92rem; font-weight: 600; letter-spacing: -0.01em; }
+    .brand-handle {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      margin-left: 0.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.45rem;
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      position: relative;
+      padding: 2px 0;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -3px;
+      height: 1.5px;
+      background: var(--cobalt);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease);
+    }
+    .nav-links a.active::after, .nav-links a:hover::after { transform: scaleX(1); }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Tactile 3-Stock Archival Paper Swatches */
+    .stock-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.26rem 0.46rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--card);
+    }
+    .stock-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(23, 25, 29, 0.28);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+    }
+    .stock-dot:hover { transform: scale(1.18); }
+    .stock-dot.active {
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 3.3px var(--cobalt);
+    }
+    .stock-cotton { background: #f8f6f0; }
+    .stock-blueprint { background: #ddeaf7; }
+    .stock-sepia { background: #eadec8; }
+
+    .tool-btn {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.3rem 0.58rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--card);
+      color: var(--ink-2);
+      transition: all 0.2s ease;
+    }
+    .tool-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .tool-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       MAIN EDITORIAL CONTAINER & MONOGRAPH SECTION HEADERS
+       ========================================================================== */
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: clamp(2.4rem, 5.5vw, 4.2rem) clamp(1.25rem, 4vw, 2.5rem) 5rem;
+    }
+
+    section {
+      margin-bottom: clamp(4.2rem, 7.2vw, 6rem);
+      scroll-margin-top: 84px;
+    }
+
+    /* Classic French Monograph Double-Rule Section Header */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.55rem 0 0.7rem;
+      margin-bottom: 1.85rem;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .sec-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--vermilion);
+      letter-spacing: 0.08em;
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .sec-note {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ==========================================================================
+       00 // PERSONAL INTRO DOSSIER + LIVING EX-LIBRIS PLATE + INTERACTIVE SEAL
+       ========================================================================== */
+    .dossier-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .dossier-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-2);
+    }
+    .status-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 3px var(--sage-soft);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: clamp(2rem, 4.5vw, 3.8rem);
+      align-items: center;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .identity-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Archival Portrait Medallion for Original Anime Avatar */
+    .avatar-medallion {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--card);
+      border: 1.25px solid var(--rule-strong);
+      box-shadow: 0 10px 26px rgba(23, 25, 29, 0.085);
+      transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s ease;
+    }
+    .avatar-medallion::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(29, 78, 137, 0.28);
+      transition: transform 0.8s var(--ease), border-color 0.25s ease;
+      pointer-events: none;
+    }
+    .avatar-medallion:hover {
+      transform: translateY(-2px);
+      border-color: var(--cobalt);
+      box-shadow: 0 14px 30px rgba(29, 78, 137, 0.14);
+    }
+    .avatar-medallion:hover::before {
+      transform: rotate(24deg);
+      border-color: rgba(29, 78, 137, 0.55);
+    }
+    .avatar-medallion img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .intro-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.45rem, 5vw, 3.65rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .intro-name-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-2);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      margin-left: 0.4rem;
+    }
+
+    .intro-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-3);
+      margin-bottom: 0;
+    }
+
+    .intro-bio {
+      font-size: 1.02rem;
+      color: var(--ink-2);
+      line-height: 1.82;
+      max-width: 57ch;
+      margin-bottom: 0.95rem;
+    }
+    .intro-bio strong { color: var(--ink); font-weight: 600; }
+
+    .intro-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.52rem;
+      margin-top: 1.5rem;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.44rem 0.84rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none !important;
+      transition: all 0.22s var(--ease);
+    }
+    .link-chip:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      transform: translateY(-1.5px);
+      box-shadow: 0 5px 14px rgba(29, 78, 137, 0.08);
+    }
+    .link-chip.copied {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    /* Living Ex-Libris Drafting Plate with Registration Crop Marks */
+    .exlibris-card {
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(23, 25, 29, 0.055), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    }
+    .exlibris-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+      padding: 0 0.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.09em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .exlibris-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.1;
+      border-radius: 7px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--card) 75%, var(--paper));
+      border: 1px solid var(--rule);
+    }
+    #exlibrisCanvas { width: 100%; height: 100%; display: block; }
+
+    .exlibris-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.6rem;
+      padding: 0 0.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-3);
+    }
+
+    /* ==========================================================================
+       01 // RESEARCH + INTERACTIVE DISTILL FIGURES (WITH DUAL-PLANNER RACE!)
+       ========================================================================== */
+    .research-prose {
+      display: grid;
+      grid-template-columns: 1.55fr 0.9fr;
+      gap: 2.5rem;
+      margin-bottom: 2.2rem;
+    }
+    .prose-col p {
+      font-size: 0.99rem;
+      color: var(--ink-2);
+      margin-bottom: 1rem;
+      line-height: 1.84;
+    }
+    .prose-col p:last-child { margin-bottom: 0; }
+    .prose-col strong { color: var(--ink); font-weight: 600; }
+
+    .marginalia-box {
+      padding: 1.2rem 1.3rem;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--cobalt);
+      background: var(--card);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      align-self: start;
+      box-shadow: 0 6px 18px rgba(23, 25, 29, 0.03);
+    }
+    .marginalia-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cobalt);
+      margin-bottom: 0.6rem;
+    }
+    .marginalia-list { list-style: none; display: flex; flex-direction: column; gap: 0.48rem; }
+    .marginalia-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .marginalia-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .marginalia-list span:first-child { color: var(--ink-3); font-family: var(--font-mono); font-size: 0.73rem; }
+    .marginalia-list span:last-child { color: var(--ink); font-weight: 500; text-align: right; }
+
+    /* Interactive Academic Figure Plate */
+    .figure-plate {
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(23, 25, 29, 0.048);
+      margin-bottom: 2.2rem;
+    }
+
+    .figure-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 0.88rem 1.25rem;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--rule);
+    }
+    .fig-control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .fig-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-3);
+      margin-right: 0.22rem;
+    }
+
+    .pill-tab {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.33rem 0.68rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--card);
+      color: var(--ink-2);
+      transition: all 0.18s ease;
+    }
+    .pill-tab:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .pill-tab.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+    .pill-tab.active-race {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #ffffff;
+    }
+    .pill-tab.active-vermilion {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #ffffff;
+    }
+
+    .fig-stage-grid {
+      display: grid;
+      grid-template-columns: 1.56fr 0.84fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sim-canvas-box {
+      position: relative;
+      height: 415px;
+      background: color-mix(in srgb, var(--card) 85%, var(--paper));
+      border-right: 1px solid var(--rule);
+      cursor: crosshair;
+    }
+    #benchCanvas { width: 100%; height: 100%; display: block; }
+
+    .sim-legend {
+      position: absolute;
+      top: 0.72rem;
+      left: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-2);
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      border: 1px solid var(--rule);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      pointer-events: none;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .sim-overlay-note {
+      position: absolute;
+      bottom: 0.72rem;
+      left: 0.82rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-2);
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      border: 1px solid var(--rule);
+      padding: 0.24rem 0.6rem;
+      border-radius: var(--radius-sm);
+      pointer-events: none;
+    }
+
+    .sim-side-panel {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
+      background: var(--card);
+    }
+
+    .planner-note-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.28rem; }
+    .planner-note-desc { font-size: 0.82rem; color: var(--ink-2); line-height: 1.62; }
+
+    .sparkline-box {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--card) 60%, var(--paper));
+      padding: 0.55rem 0.65rem;
+    }
+    .sparkline-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-3);
+      margin-bottom: 0.35rem;
+    }
+    #plotCanvas { width: 100%; height: 84px; display: block; }
+
+    .metric-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.48rem;
+    }
+    .metric-mini {
+      padding: 0.5rem 0.66rem;
+      border-radius: var(--radius-sm);
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+    }
+    .metric-mini-val { font-family: var(--font-mono); font-size: 0.94rem; font-weight: 600; color: var(--ink); }
+    .metric-mini-lbl { font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .sim-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-2);
+    }
+    .sim-toggles label { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+    .sim-toggles input { accent-color: var(--cobalt); }
+
+    .figure-caption {
+      padding: 0.82rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      background: var(--paper-tint);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .figure-caption strong {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+
+    /* Figure 2: Velocity Obstacle Interactive Geometry */
+    .vo-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: stretch; }
+    .vo-canvas-box {
+      position: relative;
+      height: 315px;
+      background: color-mix(in srgb, var(--card) 85%, var(--paper));
+      border-right: 1px solid var(--rule);
+      cursor: grab;
+    }
+    .vo-canvas-box:active { cursor: grabbing; }
+    #voCanvas { width: 100%; height: 100%; display: block; }
+
+    .vo-explain {
+      padding: 1.35rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .math-callout {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.7;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--paper-tint);
+      border-left: 2.5px solid var(--cobalt);
+      color: var(--ink);
+    }
+    .vo-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      width: fit-content;
+    }
+    .vo-status-badge.safe { background: var(--sage-soft); color: var(--sage); border: 1px solid rgba(29, 116, 102, 0.25); }
+    .vo-status-badge.collide { background: var(--vermilion-soft); color: var(--vermilion); border: 1px solid rgba(184, 59, 50, 0.28); }
+
+    /* ==========================================================================
+       02 // PROJECTS WITH BESPOKE TECHNICAL MINI-SCHEMATICS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .projects-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .project-item {
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.4rem;
+      display: grid;
+      grid-template-columns: 108px 1fr auto;
+      gap: 1.35rem;
+      align-items: center;
+      transition: border-color 0.22s ease, transform 0.28s var(--ease), box-shadow 0.28s ease;
+    }
+    .project-item:hover {
+      border-color: var(--cobalt);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(23, 25, 29, 0.06);
+    }
+    .project-item.featured {
+      border-color: rgba(29, 78, 137, 0.35);
+      background: linear-gradient(90deg, rgba(29, 78, 137, 0.032) 0%, var(--card) 26%);
+    }
+    .project-item.hidden { display: none; }
+
+    /* Bespoke Drafting Plate Thumbnail for Each Project */
+    .proj-plate {
+      width: 108px;
+      height: 82px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: var(--paper-tint);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .project-item:hover .proj-plate {
+      border-color: rgba(29, 78, 137, 0.35);
+      background: color-mix(in srgb, var(--cobalt-soft) 60%, var(--card));
+    }
+    .proj-plate svg {
+      width: 92px;
+      height: 68px;
+      transition: transform 0.45s var(--ease);
+    }
+    .project-item:hover .proj-plate svg {
+      transform: scale(1.05);
+    }
+    .project-item:hover .svg-spin-hover {
+      transform-origin: center;
+      transform: rotate(30deg);
+      transition: transform 0.6s var(--ease);
+    }
+
+    .proj-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-3);
+      margin-bottom: 0.35rem;
+    }
+    .tag-pill { padding: 0.14rem 0.52rem; border-radius: 4px; font-size: 0.67rem; font-weight: 500; }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); }
+    .tag-brass { background: var(--brass-soft); color: var(--brass); }
+    .tag-sage { background: var(--sage-soft); color: var(--sage); }
+    .tag-vermilion { background: var(--vermilion-soft); color: var(--vermilion); }
+
+    .proj-name { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 0.38rem; }
+    .proj-desc { font-size: 0.9rem; color: var(--ink-2); line-height: 1.7; max-width: 64ch; margin-bottom: 0.78rem; }
+    .proj-stack { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+    .stack-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.16rem 0.48rem;
+      border-radius: 4px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+    }
+
+    .proj-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    /* Understated GitHub Historical Projects Archive */
+    .history-block {
+      margin-top: 2rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+    }
+    .history-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .history-title { font-size: 0.94rem; font-weight: 600; color: var(--ink); }
+    .history-sub { font-size: 0.84rem; color: var(--ink-2); margin-top: 0.2rem; }
+    .history-table { display: flex; flex-direction: column; }
+    .history-row {
+      display: grid;
+      grid-template-columns: 265px 1fr 86px;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 0.62rem 0.55rem;
+      border-top: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none !important;
+      border-radius: 4px;
+      transition: background 0.18s ease;
+    }
+    .history-row:hover { background: rgba(29, 78, 137, 0.055); }
+    .history-repo { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; color: var(--cobalt); }
+    .history-desc { font-size: 0.85rem; color: var(--ink-2); }
+    .history-meta { font-family: var(--font-mono); font-size: 0.71rem; color: var(--ink-3); text-align: right; }
+
+    /* ==========================================================================
+       03 // EDUCATION, SKILLS & LANGUAGES
+       ========================================================================== */
+    .edu-skills-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+      border-left: 1.5px solid var(--rule-strong);
+      padding-left: 1.4rem;
+      margin-left: 0.3rem;
+    }
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -1.78rem;
+      top: 0.42rem;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--cobalt);
+    }
+    .tl-item.current::before { background: var(--cobalt); box-shadow: 0 0 0 3px var(--cobalt-soft); }
+    .tl-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--cobalt); margin-bottom: 0.18rem; }
+    .tl-role { font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 0.22rem; }
+    .tl-org { font-size: 0.89rem; color: var(--ink-2); margin-bottom: 0.32rem; }
+    .tl-detail { font-size: 0.85rem; color: var(--ink-3); line-height: 1.65; }
+
+    .skills-card {
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 8px 24px rgba(23, 25, 29, 0.035);
+    }
+    .skill-row { padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); }
+    .skill-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .skill-cat { font-family: var(--font-mono); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 0.35rem; }
+    .skill-items { font-size: 0.9rem; color: var(--ink); line-height: 1.65; font-weight: 500; }
+    .skill-sub { color: var(--ink-2); font-size: 0.84rem; margin-top: 0.2rem; }
+
+    /* ==========================================================================
+       04 // BEYOND RESEARCH (PHALERISTICS MOIRÉ CABINET + VOCALOID OSCILLOSCOPE)
+       ========================================================================== */
+    .beyond-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .curiosity-card {
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.45rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      box-shadow: 0 8px 24px rgba(23, 25, 29, 0.035);
+    }
+    .curiosity-title { font-family: var(--font-serif); font-size: 1.26rem; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
+    .curiosity-desc { font-size: 0.89rem; color: var(--ink-2); line-height: 1.72; }
+
+    /* Collector-Grade Phaleristics Silk Moiré Ribbon Cabinet with Metallic Devices */
+    .ribbon-rack {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      padding: 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+    }
+    .ribbon-specimen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.45rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.22s var(--ease);
+    }
+    .ribbon-specimen:hover { background: color-mix(in srgb, var(--card) 75%, transparent); }
+    .ribbon-specimen.active {
+      background: var(--card);
+      border-color: var(--rule-strong);
+      box-shadow: 0 3px 10px rgba(23, 25, 29, 0.06);
+    }
+
+    .ribbon-bar {
+      width: 100%;
+      max-width: 124px;
+      height: 28px;
+      border-radius: 2px;
+      border: 1px solid rgba(23, 25, 29, 0.28);
+      box-shadow: 0 2px 6px rgba(23, 25, 29, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    /* Fine silk moiré weave + soft angled silk luster */
+    .ribbon-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 1px,
+          rgba(0, 0, 0, 0.09) 1px, rgba(0, 0, 0, 0.09) 2px
+        ),
+        linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.22) 48%, transparent 72%);
+      pointer-events: none;
+    }
+    .ribbon-device {
+      position: relative;
+      z-index: 2;
+      width: 16px;
+      height: 16px;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+    }
+
+    .ribbon-legion { background: #b22222; }
+    .ribbon-palmes { background: #5a3889; }
+    .ribbon-croix {
+      background: repeating-linear-gradient(90deg, #1d5a3b 0%, #1d5a3b 12%, #a82824 12%, #a82824 18%);
+    }
+    .ribbon-merite { background: #1d4e89; }
+
+    .ribbon-label { font-family: var(--font-mono); font-size: 0.63rem; color: var(--ink-2); text-align: center; line-height: 1.25; }
+    .ribbon-note {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      padding-top: 0.7rem;
+      margin-top: 0.25rem;
+      border-top: 1px dashed var(--rule);
+      min-height: 3.1em;
+    }
+
+    /* Vocaloid Chime + Live Paper-Ink Oscilloscope + Formant Timbre */
+    .chime-box {
+      padding: 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+    }
+    .scope-wrap {
+      height: 44px;
+      border-radius: 5px;
+      border: 1px solid var(--rule);
+      background: var(--card);
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+    #scopeCanvas { width: 100%; height: 100%; display: block; }
+
+    .chime-keys {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.68rem;
+    }
+    .chime-key {
+      height: 44px;
+      border-radius: 5px;
+      border: 1px solid var(--rule-strong);
+      background: var(--card);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 5px;
+      box-shadow: 0 2px 0 rgba(23, 25, 29, 0.06);
+      transition: all 0.14s ease;
+    }
+    .chime-key:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .chime-key.hit {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .chime-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-3);
+    }
+
+    /* ==========================================================================
+       FOOTER & QUIET INDEX MODAL
+       ========================================================================== */
+    .site-footer {
+      border-top: 2px solid var(--ink);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.81rem;
+      color: var(--ink-3);
+    }
+    .footer-links { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 0.74rem; }
+
+    .index-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(23, 25, 29, 0.32);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 14vh 1rem 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .index-backdrop.open { opacity: 1; pointer-events: auto; }
+    .index-modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 24px 64px rgba(23, 25, 29, 0.18);
+      overflow: hidden;
+      transform: translateY(-8px);
+      transition: transform 0.22s var(--ease);
+    }
+    .index-backdrop.open .index-modal { transform: translateY(0); }
+    .index-input-row { display: flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.05rem; border-bottom: 1px solid var(--rule); }
+    .index-input { flex: 1; border: none; outline: none; background: none; font-size: 0.92rem; color: var(--ink); }
+    .index-list { max-height: 320px; overflow-y: auto; padding: 0.4rem; }
+    .index-item {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      text-align: left;
+    }
+    .index-item:hover, .index-item.selected { background: var(--cobalt-soft); color: var(--cobalt); }
+    .index-cat { font-family: var(--font-mono); font-size: 0.64rem; color: var(--ink-3); }
+
+    @media (max-width: 900px) {
+      .intro-grid, .research-prose, .fig-stage-grid, .vo-grid, .edu-skills-grid, .beyond-grid {
+        grid-template-columns: 1fr;
+      }
+      .sim-canvas-box, .vo-canvas-box { border-right: none; border-bottom: 1px solid var(--rule); }
+      .nav-links, .stock-picker { display: none; }
+      .identity-lockup { flex-direction: row; align-items: center; gap: 1rem; }
+      .avatar-medallion { width: 72px; height: 72px; }
+      .project-item { grid-template-columns: 1fr; align-items: start; }
+      .proj-plate { width: 100%; height: 74px; }
+      .proj-actions { flex-direction: row; align-items: center; }
+      .history-row { grid-template-columns: 1fr; gap: 0.2rem; }
+      .history-meta { text-align: left; }
+    }
+
+    @media print {
+      .site-header, .read-progress, .folio-rail, .figure-toolbar, .sim-overlay-note, .sim-legend, .index-backdrop, .chime-box { display: none !important; }
+      body { background: #ffffff !important; background-image: none !important; }
+      .page-wrap { padding: 0.5cm; max-width: 100%; }
+      .figure-plate, .project-item, .skills-card, .curiosity-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="drafting-paper">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+  <!-- Quiet Left Folio Rail on Wide Screens -->
+  <nav class="folio-rail" aria-label="章节页码导览">
+    <a class="folio-dot-link active" href="#top">00</a>
+    <a class="folio-dot-link" href="#research">01</a>
+    <a class="folio-dot-link" href="#projects">02</a>
+    <a class="folio-dot-link" href="#background">03</a>
+    <a class="folio-dot-link" href="#beyond">04</a>
+  </nav>
+
+  <!-- ========================================================================
+       MINIMAL STICKY HEADER WITH 3-STOCK ARCHIVAL PAPER PICKER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="site-brand">
+        <span class="monogram">
+          <img src="./images/profile2.png" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/237984119?v=4'" alt="孙圣尧头像" loading="eager" decoding="async" />
+        </span>
+        <span class="brand-title" data-zh="孙圣尧" data-en="Sun Shengyao">孙圣尧</span>
+        <span class="brand-handle">shushuyang231</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#research" data-zh="研究方向" data-en="Research">研究方向</a>
+        <a href="#projects" data-zh="项目履历" data-en="Projects">项目履历</a>
+        <a href="#background" data-zh="背景与技能" data-en="Background">背景与技能</a>
+        <a href="#beyond" data-zh="研究之外" data-en="Beyond">研究之外</a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="stock-picker" role="group" aria-label="切换纸张底色">
+          <button class="stock-dot stock-cotton active" data-stock="cotton" title="棉白图纸 (Cotton)"></button>
+          <button class="stock-dot stock-blueprint" data-stock="blueprint" title="法式浅蓝晒 (Cyanotype)"></button>
+          <button class="stock-dot stock-sepia" data-stock="sepia" title="典藏米黄 (Archival Sepia)"></button>
+        </div>
+        <button class="tool-btn" id="langToggleBtn" title="Switch Chinese / English">EN</button>
+        <button class="tool-btn active" id="paperToggleBtn" title="切换工程坐标纸网格">GRID</button>
+        <button class="tool-btn" id="indexOpenBtn" title="快捷索引 (⌘K / /)">⌘K</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="top">
+    <!-- Subtle Engineering Dossier Running Header -->
+    <div class="dossier-topbar">
+      <div class="dossier-status">
+        <span class="status-dot"></span>
+        <span data-zh="SJTU SPEIT 二年级 · 机械与工程学院机器人研究方向课题组" data-en="SJTU SPEIT Year 2 · ME Robotics Research Group">
+          SJTU SPEIT 二年级 · 机械与工程学院机器人研究方向课题组
+        </span>
+      </div>
+      <div id="liveGeoClock">31.02°N 121.43°E · SHANGHAI</div>
+    </div>
+
+    <!-- ======================================================================
+         00 // EDITORIAL INTRO + INTERACTIVE SEAL + LIVING EX-LIBRIS PLATE
+         ====================================================================== -->
+    <section class="intro-grid" aria-label="个人简介">
+      <div>
+        <div class="identity-lockup">
+          <div class="avatar-medallion">
+            <img src="./images/profile2.png" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/237984119?v=4'" alt="孙圣尧 (Sun Shengyao)" loading="eager" decoding="async" />
+          </div>
+          <div>
+            <div class="name-row">
+              <h1 class="intro-name">
+                <span data-zh="孙圣尧" data-en="Sun Shengyao">孙圣尧</span>
+                <span class="intro-name-sub" data-zh="Sun Shengyao" data-en="孙圣尧">Sun Shengyao</span>
+              </h1>
+            </div>
+            <div class="intro-meta-line">
+              <span>he/his · Shanghai, China</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="intro-bio"
+           data-zh="上海交通大学<strong>巴黎卓越工程师学院（SPEIT）</strong>二年级本科生，接受以数学、物理与计算机为基础的法语工程师培养。目前跟随<strong>上海交通大学机械与工程学院</strong>机器人研究方向课题组，从事<strong>动态避障 Benchmark 基准环境搭建</strong>工作。"
+           data-en="Second-year undergraduate at the <strong>Paris Elite Institute of Technology (SPEIT), Shanghai Jiao Tong University</strong>, following a French engineering curriculum rooted in mathematics, physics, and computer science. I am currently working with a robotics research group at the <strong>School of Mechanical Engineering, SJTU</strong> on building a <strong>dynamic obstacle avoidance benchmark environment</strong>.">
+          上海交通大学<strong>巴黎卓越工程师学院（SPEIT）</strong>二年级本科生，接受以数学、物理与计算机为基础的法语工程师培养。目前跟随<strong>上海交通大学机械与工程学院</strong>机器人研究方向课题组，从事<strong>动态避障 Benchmark 基准环境搭建</strong>工作。
+        </p>
+
+        <p class="intro-bio"
+           data-zh="关注具身智能、机器人运动规划、机械系统与 AI 原生工作流；平时也会写些顺手的开源工具、做 Vocaloid 音乐，以及研究历史勋赏。"
+           data-en="Interested in embodied intelligence, robot motion planning, mechanical systems, and AI-native engineering workflows. Outside of coursework and lab engineering, I build small desktop tools, produce Vocaloid music, and study phaleristics.">
+          关注具身智能、机器人运动规划、机械系统与 AI 原生工作流；平时也会写些顺手的开源工具、做 Vocaloid 音乐，以及研究历史勋赏。
+        </p>
+
+        <div class="intro-links">
+          <button class="link-chip" id="copyEmailChip" title="点击复制邮箱">
+            <span>✉</span>
+            <span id="emailChipText">sthfornothing@sjtu.edu.cn</span>
+          </button>
+          <a class="link-chip" href="https://github.com/shushuyang231" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span><span>↗</span>
+          </a>
+          <a class="link-chip" href="https://orcid.org/0009-0008-9175-8226" target="_blank" rel="noopener noreferrer">
+            <span>ORCID</span><span>↗</span>
+          </a>
+          <button class="link-chip" onclick="window.print()" title="打印或另存为简洁 PDF">
+            <span data-zh="打印 / PDF" data-en="Print / PDF">打印 / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Living Ex-Libris Margin Kinematics Plate -->
+      <figure class="exlibris-card">
+        <div class="exlibris-top">
+          <span>EX LIBRIS · PLATE 00</span>
+          <span>KINEMATICS SKETCH</span>
+        </div>
+        <div class="exlibris-canvas-wrap">
+          <canvas id="exlibrisCanvas" aria-label="交互式动态轨迹手记插图"></canvas>
+        </div>
+        <figcaption class="exlibris-caption">
+          <span data-zh="移动光标可作为扰动源" data-en="Move cursor to perturb trajectory">移动光标可作为扰动源</span>
+          <span id="exlibrisReadout">d_min: 1.42m</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ======================================================================
+         01 // CURRENT RESEARCH + INTERACTIVE FIGURES (WITH DUAL-PLANNER RACE)
+         ====================================================================== -->
+    <section id="research" class="fade-in">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title" data-zh="当前研究 · 动态避障基准环境" data-en="Current Research · Dynamic Obstacle Avoidance">当前研究 · 动态避障基准环境</h2>
+        </div>
+        <span class="sec-note">SJTU ME · Robotics Group</span>
+      </div>
+
+      <div class="research-prose">
+        <div class="prose-col">
+          <p data-zh="真实世界中的机器人很少面对静止不变的障碍物。当行人、车辆或其他智能体以不确定速度穿越空间时，不同避障算法之间的对比往往因为仿真场景、动力学约束与评价口径不统一而难以复现。"
+             data-en="Robots operating in the real world rarely encounter purely static geometry. When pedestrians, vehicles, or neighboring agents move across shared space, fair comparison across avoidance planners is often hindered by inconsistent scenarios, dynamics, and evaluation metrics.">
+            真实世界中的机器人很少面对静止不变的障碍物。当行人、车辆或其他智能体以不确定速度穿越空间时，不同避障算法之间的对比往往因为仿真场景、动力学约束与评价口径不统一而难以复现。
+          </p>
+          <p data-zh="我目前正跟随<strong>上海交通大学机械与工程学院机器人研究方向课题组</strong>，参与搭建一套面向动态避障的 <strong>Benchmark 基准环境</strong>：重点聚焦可控的动态场景生成、标准化的感知与规划器接口，以及同时覆盖安全性（最小安全间距、碰撞率）与平滑效率（速度连续性、路径长度比）的自动化评测管线。"
+             data-en="With a robotics research group at the <strong>School of Mechanical Engineering, SJTU</strong>, I am currently working on constructing a <strong>Dynamic Obstacle Avoidance Benchmark</strong> — focusing on parameterized dynamic scenario generation, clean sensor/planner interfaces, and automated evaluation spanning both safety (minimum clearance, collision rate) and motion efficiency.">
+            我目前正跟随<strong>上海交通大学机械与工程学院机器人研究方向课题组</strong>，参与搭建一套面向动态避障的 <strong>Benchmark 基准环境</strong>：重点聚焦可控的动态场景生成、标准化的感知与规划器接口，以及同时覆盖安全性（最小安全间距、碰撞率）与平滑效率（速度连续性、路径长度比）的自动化评测管线。
+          </p>
+        </div>
+
+        <aside class="marginalia-box">
+          <div class="marginalia-label" data-zh="研究注记" data-en="Research Dossier">研究注记</div>
+          <ul class="marginalia-list">
+            <li>
+              <span data-zh="核心任务" data-en="Topic">核心任务</span>
+              <span data-zh="动态避障基准搭建" data-en="Dynamic Avoidance Benchmark">动态避障基准搭建</span>
+            </li>
+            <li>
+              <span data-zh="课题组" data-en="Group">课题组</span>
+              <span data-zh="SJTU 机械与工程学院" data-en="SJTU School of ME">SJTU 机械与工程学院</span>
+            </li>
+            <li>
+              <span data-zh="关注指标" data-en="Metrics">关注指标</span>
+              <span>Clearance · SR · Smoothness</span>
+            </li>
+            <li>
+              <span data-zh="延伸兴趣" data-en="Interests">延伸兴趣</span>
+              <span data-zh="具身智能 · 机械系统" data-en="Embodied AI · Mechanics">具身智能 · 机械系统</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 1: Live Planner Comparison + Side-by-Side Race Mode -->
+      <figure class="figure-plate">
+        <div class="figure-toolbar">
+          <div class="fig-control-group" role="group" aria-label="切换规划策略">
+            <span class="fig-group-label" data-zh="规划器" data-en="Planner">规划器</span>
+            <button class="pill-tab active-race" data-planner="race" data-zh="⚡ 同场对照 (VO vs APF)" data-en="⚡ Side-by-Side Race">⚡ 同场对照 (VO vs APF)</button>
+            <button class="pill-tab" data-planner="vo" data-zh="速度预判 (VO)" data-en="Velocity-Aware VO">速度预判 (VO)</button>
+            <button class="pill-tab" data-planner="apf" data-zh="静态势场 (APF)" data-en="Static APF">静态势场 (APF)</button>
+            <button class="pill-tab" data-planner="conservative" data-zh="保守安全" data-en="Conservative">保守安全</button>
+          </div>
+
+          <div class="fig-control-group" role="group" aria-label="切换基准场景">
+            <span class="fig-group-label" data-zh="场景" data-en="Scenario">场景</span>
+            <button class="pill-tab active-vermilion" data-scen="corridor" data-zh="双向走廊" data-en="Corridor">双向走廊</button>
+            <button class="pill-tab" data-scen="crossing" data-zh="十字拦截" data-en="Crossing">十字拦截</button>
+            <button class="pill-tab" data-scen="crowd" data-zh="高密动态群" data-en="Crowd">高密动态群</button>
+            <button class="pill-tab" id="simPauseBtn" title="暂停/继续">⏸</button>
+            <button class="pill-tab" id="simResetBtn" title="重置回合">↻</button>
+          </div>
+        </div>
+
+        <div class="fig-stage-grid">
+          <div class="sim-canvas-box" id="benchBox">
+            <canvas id="benchCanvas" aria-label="动态避障基准对比仿真图"></canvas>
+            <div class="sim-legend" id="simLegend">
+              <span><i class="legend-dot" style="background: var(--cobalt);"></i>VO-Aware</span>
+              <span id="legendGhost"><i class="legend-dot" style="background: var(--brass);"></i>Static APF</span>
+              <span><i class="legend-dot" style="background: var(--vermilion);"></i>Dynamic Obstacle</span>
+            </div>
+            <div class="sim-overlay-note" data-zh="拖拽目标十字 · 点击空白处投放动态障碍" data-en="Drag goal crosshair · Click canvas to add obstacle">
+              拖拽目标十字 · 点击空白处投放动态障碍
+            </div>
+          </div>
+
+          <div class="sim-side-panel">
+            <div>
+              <div class="planner-note-title" id="plannerTitle">同场对照评测：速度预判 vs 静态势场</div>
+              <p class="planner-note-desc" id="plannerDesc">
+                蓝色实心机器人（VO 速度预判）与琥珀色对照机器人（Static APF）共享完全相同的动态障碍与目标点，直观展示基准环境如何暴露算法在动态场景下的安全间距差异。
+              </p>
+            </div>
+
+            <div class="sparkline-box">
+              <div class="sparkline-head">
+                <span id="plotHeaderLbl">CLEARANCE d_min(t) · VO (BLUE) vs APF (BRASS)</span>
+                <span id="plotLiveClr" style="color: var(--cobalt);">-- m</span>
+              </div>
+              <canvas id="plotCanvas" aria-label="实时最小安全间距曲线"></canvas>
+            </div>
+
+            <div class="metric-mini-grid">
+              <div class="metric-mini">
+                <div class="metric-mini-val" id="mSafeRate" style="color: var(--sage);">100.0%</div>
+                <div class="metric-mini-lbl" id="mSafeLbl">VO Collision-Free</div>
+              </div>
+              <div class="metric-mini">
+                <div class="metric-mini-val" id="mGoals" style="color: var(--cobalt);">0</div>
+                <div class="metric-mini-lbl" id="mGoalsLbl">Goals (VO / APF)</div>
+              </div>
+              <div class="metric-mini">
+                <div class="metric-mini-val" id="mSpeed">0.00 m/s</div>
+                <div class="metric-mini-lbl">Primary Speed</div>
+              </div>
+              <div class="metric-mini">
+                <div class="metric-mini-val" id="mNearMiss" style="color: var(--vermilion);">0</div>
+                <div class="metric-mini-lbl" id="mBreachLbl">Breaches (VO / APF)</div>
+              </div>
+            </div>
+
+            <div class="sim-toggles">
+              <label><input type="checkbox" id="chkLidar" checked /> <span data-zh="激光射线" data-en="LiDAR Rays">激光射线</span></label>
+              <label><input type="checkbox" id="chkPred" checked /> <span data-zh="速度预测" data-en="Velocity Vectors">速度预测</span></label>
+              <label><input type="checkbox" id="chkTraj" checked /> <span data-zh="轨迹回放" data-en="Trails">轨迹回放</span></label>
+            </div>
+          </div>
+        </div>
+
+        <figcaption class="figure-caption">
+          <div>
+            <strong>Fig. 1 — Dynamic Avoidance Micro-Benchmark.</strong>
+            <span data-zh="同场对照模式让两种局部规划器在同一动态障碍流中实时竞赛，并同步记录最小安全余量曲线。"
+                  data-en="Side-by-side mode races Velocity-Aware VO against Static APF under identical dynamic obstacles while plotting live clearance margins.">
+              同场对照模式让两种局部规划器在同一动态障碍流中实时竞赛，并同步记录最小安全余量曲线。
+            </span>
+          </div>
+          <span class="mono" style="color: var(--ink-3); font-size: 0.7rem;" id="simStepMeta">60 Hz · 24-beam scan</span>
+        </figcaption>
+      </figure>
+
+      <!-- INTERACTIVE FIGURE 2: Draggable Velocity Obstacle Geometry -->
+      <figure class="figure-plate">
+        <div class="vo-grid">
+          <div class="vo-canvas-box" id="voBox">
+            <canvas id="voCanvas" aria-label="可拖拽速度障碍锥交互几何图"></canvas>
+          </div>
+          <div class="vo-explain">
+            <div>
+              <div class="marginalia-label" data-zh="Fig. 2 · 交互几何注记" data-en="Fig. 2 · Interactive Geometry Note">Fig. 2 · 交互几何注记</div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; margin-bottom: 0.4rem;"
+                  data-zh="速度障碍锥（Velocity Obstacle）直觉演示"
+                  data-en="Interactive Velocity Obstacle Cone">
+                速度障碍锥（Velocity Obstacle）直觉演示
+              </h3>
+              <p style="font-size: 0.87rem; color: var(--ink-2); line-height: 1.68;"
+                 data-zh="直接拖拽画布中的<strong>蓝色自身速度箭头 v_A</strong> 或<strong>红色障碍速度箭头 v_B</strong>：当 v_A 落入沿 v_B 平移后的红色碰撞锥内时，双方将在有限时间内相撞。"
+                 data-en="Drag the <strong>blue ego velocity vector v_A</strong> or <strong>vermilion obstacle velocity v_B</strong>: whenever v_A falls inside the shifted collision cone, a collision will occur within horizon τ.">
+                直接拖拽画布中的<strong>蓝色自身速度箭头 v_A</strong> 或<strong>红色障碍速度箭头 v_B</strong>：当 v_A 落入沿 v_B 平移后的红色碰撞锥内时，双方将在有限时间内相撞。
+              </p>
+            </div>
+
+            <div class="math-callout">
+              <div>VO(A|B) = { v_A | ∃t &gt; 0, p_A + t·(v_A − v_B) ∈ D(p_B, r_A + r_B) }</div>
+              <div id="voMathLive" style="color: var(--cobalt); margin-top: 0.25rem;">t_CPA = -- · d_CPA = --</div>
+            </div>
+
+            <div class="vo-status-badge safe" id="voStatusBadge">
+              ● ADMISSIBLE VELOCITY · SAFE PASSAGE
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ======================================================================
+         02 // PROJECTS WITH BESPOKE DRAFTING-PLATE VECTOR SCHEMATICS
+         ====================================================================== -->
+    <section id="projects" class="fade-in">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title" data-zh="项目与开源履历" data-en="Projects &amp; Open Source">项目与开源履历</h2>
+        </div>
+        <span class="sec-note">Selected Works · Technical Plates</span>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按类别筛选项目">
+        <button class="pill-tab active" data-filter="all" data-zh="全部" data-en="All">全部</button>
+        <button class="pill-tab" data-filter="robotics" data-zh="机器人与工程" data-en="Robotics &amp; Engineering">机器人与工程</button>
+        <button class="pill-tab" data-filter="creative" data-zh="创作与笔记" data-en="Creative &amp; Notes">创作与笔记</button>
+      </div>
+
+      <div class="projects-list">
+        <!-- 1. Dynamic Obstacle Avoidance Benchmark -->
+        <article class="project-item featured" data-cat="robotics">
+          <div class="proj-plate" aria-hidden="true">
+            <svg viewBox="0 0 92 68" fill="none">
+              <path d="M12 52 C28 48, 32 16, 54 20 C68 22, 72 16, 80 14" stroke="#1d4e89" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="48" cy="38" r="11" stroke="#b83b32" stroke-width="1.1" stroke-dasharray="2.5 2" fill="rgba(184,59,50,0.08)" />
+              <circle cx="48" cy="38" r="5" fill="#b83b32" />
+              <line x1="48" y1="38" x2="34" y2="30" stroke="#b83b32" stroke-width="1.2" />
+              <circle cx="12" cy="52" r="3.5" fill="#1d4e89" />
+              <circle cx="80" cy="14" r="3.5" stroke="#1d7466" stroke-width="1.5" fill="none" />
+            </svg>
+          </div>
+          <div>
+            <div class="proj-kicker">
+              <span class="tag-pill tag-cobalt" data-zh="进行中 · 课题组项目" data-en="Ongoing · Lab Research">进行中 · 课题组项目</span>
+              <span>SJTU 机械与工程学院 · 机器人研究方向</span>
+            </div>
+            <h3 class="proj-name" data-zh="动态避障 Benchmark 基准环境搭建" data-en="Dynamic Obstacle Avoidance Benchmark Environment">动态避障 Benchmark 基准环境搭建</h3>
+            <p class="proj-desc"
+               data-zh="面向移动机器人在高动态环境中的自主导航问题，搭建参数化、可复现的基准测试环境，涵盖动态障碍运动建模、传感器观测与规划器解耦接口，以及安全余量与运动效率自动化评测体系。"
+               data-en="Building a parameterized, reproducible simulation and evaluation benchmark for robot navigation among moving obstacles — covering dynamic obstacle kinematics, unified sensor/planner APIs, and automated safety/efficiency evaluation.">
+              面向移动机器人在高动态环境中的自主导航问题，搭建参数化、可复现的基准测试环境，涵盖动态障碍运动建模、传感器观测与规划器解耦接口，以及安全余量与运动效率自动化评测体系。
+            </p>
+            <div class="proj-stack">
+              <span class="stack-chip">Dynamic Obstacle Avoidance</span>
+              <span class="stack-chip">Simulation &amp; Evaluation</span>
+              <span class="stack-chip">Python / C++</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a href="#research" data-zh="查看交互演示 ↑" data-en="Interactive Demo ↑">查看交互演示 ↑</a>
+          </div>
+        </article>
+
+        <!-- 2. agent-usage-desk -->
+        <article class="project-item" data-cat="robotics">
+          <div class="proj-plate" aria-hidden="true">
+            <svg viewBox="0 0 92 68" fill="none">
+              <rect x="10" y="10" width="72" height="48" rx="4" stroke="#17191d" stroke-opacity="0.35" stroke-width="1.1" fill="#fffefa" />
+              <line x1="10" y1="20" x2="82" y2="20" stroke="#17191d" stroke-opacity="0.18" />
+              <circle cx="16" cy="15" r="1.5" fill="#b83b32" />
+              <circle cx="21" cy="15" r="1.5" fill="#9a6f25" />
+              <circle cx="26" cy="15" r="1.5" fill="#1d7466" />
+              <rect x="18" y="38" width="7" height="14" rx="1" fill="#1d4e89" opacity="0.45" />
+              <rect x="29" y="31" width="7" height="21" rx="1" fill="#1d4e89" opacity="0.65" />
+              <rect x="40" y="35" width="7" height="17" rx="1" fill="#1d4e89" opacity="0.55" />
+              <rect x="51" y="25" width="7" height="27" rx="1" fill="#1d4e89" />
+              <rect x="62" y="29" width="7" height="23" rx="1" fill="#9a6f25" />
+            </svg>
+          </div>
+          <div>
+            <div class="proj-kicker">
+              <span class="tag-pill tag-brass">★ 28 Stars · v0.7.1</span>
+              <span>Dec 2026 · Windows Desktop Tool</span>
+            </div>
+            <h3 class="proj-name">agent-usage-desk</h3>
+            <p class="proj-desc"
+               data-zh="面向 Windows 平台的本地 AI Agent 用量统计桌面仪表盘。采用 Python + WinForms + WebView2 + SQLite，读取 Codex、Antigravity、Claude Code 与 DeepSeek Harness 的本地会话日志，追踪 Token 趋势与等效 API 成本，并支持 6 套可切换界面主题。"
+               data-en="Local Windows desktop usage dashboard for Codex, Antigravity, Claude Code, and DeepSeek Harness built with Python, .NET WinForms, WebView2, and SQLite — tracking local token trends, equivalent API cost, and 6 switchable themes.">
+              面向 Windows 平台的本地 AI Agent 用量统计桌面仪表盘。采用 Python + WinForms + WebView2 + SQLite，读取 Codex、Antigravity、Claude Code 与 DeepSeek Harness 的本地会话日志，追踪 Token 趋势与等效 API 成本，并支持 6 套可切换界面主题。
+            </p>
+            <div class="proj-stack">
+              <span class="stack-chip">Python</span>
+              <span class="stack-chip">WinForms / WebView2</span>
+              <span class="stack-chip">SQLite</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/shushuyang231/agent-usage-desk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 3. Claim2Value -->
+        <article class="project-item" data-cat="robotics">
+          <div class="proj-plate" aria-hidden="true">
+            <svg viewBox="0 0 92 68" fill="none">
+              <line x1="22" y1="34" x2="46" y2="20" stroke="#1d4e89" stroke-width="1.2" />
+              <line x1="22" y1="34" x2="46" y2="48" stroke="#1d4e89" stroke-width="1.2" />
+              <line x1="46" y1="20" x2="72" y2="34" stroke="#9a6f25" stroke-width="1.4" />
+              <line x1="46" y1="48" x2="72" y2="34" stroke="#9a6f25" stroke-width="1.4" />
+              <circle cx="22" cy="34" r="6" fill="#fffefa" stroke="#1d4e89" stroke-width="1.5" />
+              <circle cx="46" cy="20" r="4.5" fill="#fffefa" stroke="#1d4e89" stroke-width="1.3" />
+              <circle cx="46" cy="48" r="4.5" fill="#fffefa" stroke="#1d4e89" stroke-width="1.3" />
+              <rect x="66" y="28" width="12" height="12" rx="2" fill="#9a6f25" opacity="0.18" stroke="#9a6f25" stroke-width="1.5" />
+              <path d="M69 34 L71.5 36.5 L75.5 31.5" stroke="#9a6f25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="proj-kicker">
+              <span class="tag-pill tag-brass" data-zh="北大金融 AI 智能体创新大赛 · 晋级复赛" data-en="PKU Financial AI Agent · Semifinals">北大金融 AI 智能体创新大赛 · 晋级复赛</span>
+              <span>Sep 2026 · Python</span>
+            </div>
+            <h3 class="proj-name" data-zh="Claim2Value — 金融 AI 智能体项目" data-en="Claim2Value — Financial AI Agent">Claim2Value — 金融 AI 智能体项目</h3>
+            <p class="proj-desc"
+               data-zh="在北京大学金融 AI 智能体创新大赛中成功晋级复赛，顺利完成复赛评审环节。围绕金融场景构建基于智能体的分析与验证工作流，完整代码托管于 GitHub。"
+               data-en="Advanced to the semifinals and completed the semifinal review at the Peking University Financial AI Agent Innovation Competition, developing an agentic workflow for financial analysis and verification.">
+              在北京大学金融 AI 智能体创新大赛中成功晋级复赛，顺利完成复赛评审环节。围绕金融场景构建基于智能体的分析与验证工作流，完整代码托管于 GitHub。
+            </p>
+            <div class="proj-stack">
+              <span class="stack-chip">Python</span>
+              <span class="stack-chip">AI Agent</span>
+              <span class="stack-chip">Financial Analysis</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/shushuyang231/pku-financial-ai-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 4. VEX Robotics -->
+        <article class="project-item" data-cat="robotics">
+          <div class="proj-plate" aria-hidden="true">
+            <svg viewBox="0 0 92 68" fill="none">
+              <!-- Top-down 4-wheel differential drive chassis schematic -->
+              <rect x="28" y="16" width="36" height="36" rx="3" stroke="#1d4e89" stroke-width="1.4" fill="rgba(29,78,137,0.06)" />
+              <rect x="20" y="18" width="6" height="12" rx="1.5" fill="#17191d" opacity="0.78" />
+              <rect x="20" y="38" width="6" height="12" rx="1.5" fill="#17191d" opacity="0.78" />
+              <rect x="66" y="18" width="6" height="12" rx="1.5" fill="#17191d" opacity="0.78" />
+              <rect x="66" y="38" width="6" height="12" rx="1.5" fill="#17191d" opacity="0.78" />
+              <path d="M46 28 L46 8 M42 12 L46 7 L50 12" stroke="#1d7466" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="46" cy="34" r="4" stroke="#1d4e89" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div>
+            <div class="proj-kicker">
+              <span class="tag-pill tag-sage" data-zh="SJTU 校赛二等奖" data-en="2nd Prize · SJTU Campus">SJTU 校赛二等奖</span>
+              <span>Fall 2025 · C++ (VEXcode V5)</span>
+            </div>
+            <h3 class="proj-name" data-zh="VEX V5 机器人控制程序" data-en="VEX V5 Robotics Control">VEX V5 机器人控制程序</h3>
+            <p class="proj-desc"
+               data-zh="担任 SPEIT VEX 机器人团队主程序与操作手，完成四电机差速驱动、摇杆死区与慢速档位切换、传送带及发射器机构控制逻辑与自动赛路径编写，随队获得 2025 年上海交通大学校赛二等奖。"
+               data-en="Lead programmer and driver for the SPEIT VEX V5 team (Fall 2025): implemented 4-motor differential drive, joystick deadzone &amp; slow-mode switching, intake/launcher controls, and autonomous routines; won 2nd Prize at the SJTU Campus Competition.">
+              担任 SPEIT VEX 机器人团队主程序与操作手，完成四电机差速驱动、摇杆死区与慢速档位切换、传送带及发射器机构控制逻辑与自动赛路径编写，随队获得 2025 年上海交通大学校赛二等奖。
+            </p>
+            <div class="proj-stack">
+              <span class="stack-chip">C++</span>
+              <span class="stack-chip">VEXcode V5</span>
+              <span class="stack-chip">Robot Control</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/shushuyang231/vex-robotics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 5. Snowbound School Mystery -->
+        <article class="project-item" data-cat="creative">
+          <div class="proj-plate" aria-hidden="true">
+            <svg viewBox="0 0 92 68" fill="none">
+              <!-- Delicate 6-fold snow crystal + 3 branching narrative paths -->
+              <g class="svg-spin-hover" stroke="#1d4e89" stroke-width="1.2" stroke-linecap="round">
+                <line x1="30" y1="18" x2="30" y2="50" />
+                <line x1="16" y1="26" x2="44" y2="42" />
+                <line x1="44" y1="26" x2="16" y2="42" />
+                <circle cx="30" cy="34" r="3" fill="#fffefa" />
+              </g>
+              <path d="M52 34 C60 34, 62 18, 76 18 M52 34 L76 34 M52 34 C60 34, 62 50, 76 50" stroke="#b83b32" stroke-width="1.25" />
+              <circle cx="76" cy="18" r="2.2" fill="#b83b32" />
+              <circle cx="76" cy="34" r="2.2" fill="#1d4e89" />
+              <circle cx="76" cy="50" r="2.2" fill="#9a6f25" />
+            </svg>
+          </div>
+          <div>
+            <div class="proj-kicker">
+              <span class="tag-pill tag-vermilion" data-zh="独立视觉小说" data-en="Indie Visual Novel">独立视觉小说</span>
+              <span>Summer 2026 · Ren'Py</span>
+            </div>
+            <h3 class="proj-name" data-zh="《雪闭校园》Snowbound School Mystery" data-en="Snowbound School Mystery (雪闭校园)">《雪闭校园》Snowbound School Mystery</h3>
+            <p class="proj-desc"
+               data-zh="使用 Ren'Py 独立完成的封闭校园悬疑视觉小说。流程约 15 分钟，包含澪线、千夏线、灯线 3 条分支结局，1920×1080 立绘与关键线索 CG，配有完整 BGM 与音效，支持浏览器直接在线游玩。"
+               data-en="A Ren'Py closed-school suspense visual novel (~15 min playtime) featuring 3 branching routes, 1080p character sprites &amp; key-clue CGs, full BGM/SFX, and browser playability.">
+              使用 Ren'Py 独立完成的封闭校园悬疑视觉小说。流程约 15 分钟，包含澪线、千夏线、灯线 3 条分支结局，1920×1080 立绘与关键线索 CG，配有完整 BGM 与音效，支持浏览器直接在线游玩。
+            </p>
+            <div class="proj-stack">
+              <span class="stack-chip">Ren'Py</span>
+              <span class="stack-chip">Python</span>
+              <span class="stack-chip">3 Branching Routes</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a href="https://modelscope.cn/studios/shushuyang231/snowbound-school-mystery/summary" target="_blank" rel="noopener noreferrer" data-zh="在线试玩 ↗" data-en="Play Online ↗">在线试玩 ↗</a>
+            <a href="https://github.com/shushuyang231/snowbound-school-mystery" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 6. French Study Notes -->
+        <article class="project-item" data-cat="creative">
+          <div class="proj-plate" aria-hidden="true">
+            <svg viewBox="0 0 92 68" fill="none">
+              <!-- Open French notebook + tricolor ribbon bookmark -->
+              <path d="M16 16 Q31 12 46 18 Q61 12 76 16 L76 52 Q61 48 46 54 Q31 48 16 52 Z" stroke="#17191d" stroke-opacity="0.45" stroke-width="1.2" fill="#fffefa" />
+              <line x1="46" y1="18" x2="46" y2="54" stroke="#17191d" stroke-opacity="0.25" />
+              <line x1="22" y1="26" x2="40" y2="26" stroke="#1d4e89" stroke-opacity="0.45" />
+              <line x1="22" y1="33" x2="38" y2="33" stroke="#1d4e89" stroke-opacity="0.35" />
+              <line x1="22" y1="40" x2="40" y2="40" stroke="#1d4e89" stroke-opacity="0.35" />
+              <rect x="57" y="14" width="3" height="22" fill="#1d4e89" />
+              <rect x="60" y="14" width="3" height="22" fill="#f8f6f0" />
+              <rect x="63" y="14" width="3" height="22" fill="#b83b32" />
+            </svg>
+          </div>
+          <div>
+            <div class="proj-kicker">
+              <span class="tag-pill tag-cobalt" data-zh="课程笔记" data-en="Study Notes">课程笔记</span>
+              <span>SPEIT French Curriculum · 4 PDFs</span>
+            </div>
+            <h3 class="proj-name" data-zh="SPEIT 法语语法学习笔记" data-en="SPEIT French Grammar Study Notes">SPEIT 法语语法学习笔记</h3>
+            <p class="proj-desc"
+               data-zh="面向上海交通大学巴黎卓越工程师学院一年级法语体系整理的 4 份中文法语语法笔记（复合过去时、代词篇、介词篇、综合篇），附法语例句以便日常查阅复习。"
+               data-en="Four structured grammar guides compiled for the first-year SPEIT French curriculum (Le passé composé, Pronouns, Prepositions, and Comprehensive Review), written in Chinese with French examples.">
+              面向上海交通大学巴黎卓越工程师学院一年级法语体系整理的 4 份中文法语语法笔记（复合过去时、代词篇、介词篇、综合篇），附法语例句以便日常查阅复习。
+            </p>
+            <div class="proj-stack">
+              <span class="stack-chip">Français</span>
+              <span class="stack-chip">SPEIT</span>
+              <span class="stack-chip">Open Notes</span>
+            </div>
+          </div>
+          <div class="proj-actions">
+            <a href="./files/french-passe-compose.pdf" target="_blank" rel="noopener noreferrer" data-zh="复合过去时 PDF ↗" data-en="Passé Composé PDF ↗">复合过去时 PDF ↗</a>
+            <a href="./files/french-pronouns.pdf" target="_blank" rel="noopener noreferrer" data-zh="代词篇 PDF ↗" data-en="Pronouns PDF ↗">代词篇 PDF ↗</a>
+            <a href="./files/french-prepositions.pdf" target="_blank" rel="noopener noreferrer" data-zh="介词篇 PDF ↗" data-en="Prepositions PDF ↗">介词篇 PDF ↗</a>
+            <a href="./files/french-comprehensive.pdf" target="_blank" rel="noopener noreferrer" data-zh="综合篇 PDF ↗" data-en="Comprehensive PDF ↗">综合篇 PDF ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Understated GitHub Historical Projects Archive -->
+      <div class="history-block">
+        <div class="history-head">
+          <div>
+            <div class="history-title" data-zh="GitHub 早期项目历史" data-en="Earlier GitHub Project History">GitHub 早期项目历史</div>
+            <p class="history-sub"
+               data-zh="此前围绕 LLM 智能体评测脚本与结构化输出测试做过的一些探索性项目，代码均保留在 GitHub 仓库历史中。"
+               data-en="Earlier exploratory codebases in LLM agent testing and structured-output diagnostics archived on GitHub.">
+              此前围绕 LLM 智能体评测脚本与结构化输出测试做过的一些探索性项目，代码均保留在 GitHub 仓库历史中。
+            </p>
+          </div>
+          <a href="https://github.com/shushuyang231?tab=repositories" target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 0.75rem;" data-zh="浏览全部仓库 ↗" data-en="All Repositories ↗">
+            浏览全部仓库 ↗
+          </a>
+        </div>
+
+        <div class="history-table">
+          <a class="history-row" href="https://github.com/shushuyang231/frameshift-cad" target="_blank" rel="noopener noreferrer">
+            <span class="history-repo">frameshift-cad</span>
+            <span class="history-desc">Executable coordinate-frame interventions for text-to-CAD diagnosis</span>
+            <span class="history-meta">Python · 2026</span>
+          </a>
+          <a class="history-row" href="https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark" target="_blank" rel="noopener noreferrer">
+            <span class="history-repo">ambiguous-tool-outcomes-benchmark</span>
+            <span class="history-desc">Counterfactual test suite for agent recovery from ambiguous tool outcomes</span>
+            <span class="history-meta">Python · 2026</span>
+          </a>
+          <a class="history-row" href="https://github.com/shushuyang231/side-effect-calibration-study" target="_blank" rel="noopener noreferrer">
+            <span class="history-repo">side-effect-calibration-study</span>
+            <span class="history-desc">Mutation testing harness for task-scoped state oracles</span>
+            <span class="history-meta">Python · 2026</span>
+          </a>
+          <a class="history-row" href="https://github.com/shushuyang231/schema-order-robustness" target="_blank" rel="noopener noreferrer">
+            <span class="history-repo">schema-order-robustness</span>
+            <span class="history-desc">JSON Schema serialization-order robustness testbed</span>
+            <span class="history-meta">Python · 2026</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03 // EDUCATION, SKILLS & LANGUAGES
+         ====================================================================== -->
+    <section id="background" class="fade-in">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title" data-zh="教育背景与技术栈" data-en="Education &amp; Capabilities">教育背景与技术栈</h2>
+        </div>
+        <span class="sec-note">Academic &amp; Engineering Foundation</span>
+      </div>
+
+      <div class="edu-skills-grid">
+        <div class="timeline">
+          <div class="tl-item current">
+            <div class="tl-date" data-zh="当前 · 科研实践" data-en="Present · Research">当前 · 科研实践</div>
+            <div class="tl-role" data-zh="机器人研究方向课题组 · 动态避障 Benchmark 搭建" data-en="Robotics Research Group · Dynamic Avoidance Benchmark">机器人研究方向课题组 · 动态避障 Benchmark 搭建</div>
+            <div class="tl-org" data-zh="上海交通大学 · 机械与工程学院" data-en="School of Mechanical Engineering, Shanghai Jiao Tong University">上海交通大学 · 机械与工程学院</div>
+            <p class="tl-detail"
+               data-zh="参与动态避障仿真与标准化基准环境建设，围绕动态障碍建模、规划算法统一评测接口及安全/效率指标开展工程实践。"
+               data-en="Building a reproducible dynamic obstacle avoidance benchmark environment, covering dynamic agent simulation, planner interfaces, and safety/efficiency metrics.">
+              参与动态避障仿真与标准化基准环境建设，围绕动态障碍建模、规划算法统一评测接口及安全/效率指标开展工程实践。
+            </p>
+          </div>
+
+          <div class="tl-item current">
+            <div class="tl-date">2025 – Present · Year 2</div>
+            <div class="tl-role" data-zh="工学学士在读 · 二年级本科生" data-en="B.Eng. Undergraduate (Second Year)">工学学士在读 · 二年级本科生</div>
+            <div class="tl-org" data-zh="上海交通大学 · 巴黎卓越工程师学院（SPEIT）" data-en="Paris Elite Institute of Technology (SPEIT), Shanghai Jiao Tong University">上海交通大学 · 巴黎卓越工程师学院（SPEIT）</div>
+            <p class="tl-detail"
+               data-zh="接受中法合作工程师培养体系训练，扎实修习数学、物理、计算机与工程基础课程。"
+               data-en="Following a French-style engineering curriculum grounded in mathematics, physics, and computer science.">
+              接受中法合作工程师培养体系训练，扎实修习数学、物理、计算机与工程基础课程。
+            </p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-date">Sep 2026</div>
+            <div class="tl-role" data-zh="北京大学金融 AI 智能体创新大赛 · Claim2Value" data-en="Peking University Financial AI Agent Innovation Competition · Claim2Value">北京大学金融 AI 智能体创新大赛 · Claim2Value</div>
+            <div class="tl-org" data-zh="成功晋级复赛，顺利完成复赛评审环节" data-en="Advanced to Semifinals &amp; Completed Semifinal Review">成功晋级复赛，顺利完成复赛评审环节</div>
+            <p class="tl-detail"
+               data-zh="参与金融 AI 智能体项目 Claim2Value 的构建与复赛评审实践。"
+               data-en="Contributed to the Claim2Value financial AI agent project through the semifinal review stage.">
+              参与金融 AI 智能体项目 Claim2Value 的构建与复赛评审实践。
+            </p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-date">Fall 2025</div>
+            <div class="tl-role" data-zh="SPEIT VEX 机器人战队 · 主程序与操作手" data-en="SPEIT VEX Robotics Team · Lead Programmer &amp; Driver">SPEIT VEX 机器人战队 · 主程序与操作手</div>
+            <div class="tl-org" data-zh="2025 上海交通大学 VEX 校赛二等奖" data-en="2nd Prize, 2025 SJTU Campus Competition">2025 上海交通大学 VEX 校赛二等奖</div>
+            <p class="tl-detail"
+               data-zh="负责 VEX V5 C++ 控车代码、底盘操控调优与自动赛路径编写。"
+               data-en="Responsible for VEX V5 C++ drivetrain &amp; mechanism control and autonomous routines.">
+              负责 VEX V5 C++ 控车代码、底盘操控调优与自动赛路径编写。
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-card">
+          <div class="skill-row">
+            <div class="skill-cat" data-zh="编程与工程工具" data-en="Programming &amp; Engineering">编程与工程工具</div>
+            <div class="skill-items">Python · C++ (VEXcode V5) · HTML / CSS / JS · SQLite · Git</div>
+            <div class="skill-sub" data-zh="注重可复现脚本、仿真环境搭建与轻量桌面工具开发。" data-en="Focused on reproducible harnesses, simulation setups, and lightweight tooling.">注重可复现脚本、仿真环境搭建与轻量桌面工具开发。</div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-cat" data-zh="工作流与领域兴趣" data-en="Workflows &amp; Domains">工作流与领域兴趣</div>
+            <div class="skill-items" data-zh="AI 原生研发工作流 · 具身智能与机器人 · 机械系统 · 评测工程" data-en="AI-Native Engineering Workflows · Embodied AI &amp; Robotics · Mechanical Systems">AI 原生研发工作流 · 具身智能与机器人 · 机械系统 · 评测工程</div>
+            <div class="skill-sub" data-zh="熟练驾驭 AI 辅助代码与实验工作流，快速完成原型验证。" data-en="Comfortable orchestrating AI-assisted coding and experimental iteration.">熟练驾驭 AI 辅助代码与实验工作流，快速完成原型验证。</div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-cat" data-zh="语言能力" data-en="Languages">语言能力</div>
+            <div class="skill-items" data-zh="中文（母语） · English（CET-4 646/710） · Français（Early B1）" data-en="Chinese (Native) · English (CET-4, 646/710) · French (Early B1)">中文（母语） · English（CET-4 646/710） · Français（Early B1）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04 // BEYOND RESEARCH (MOIRÉ RIBBON CABINET + FORMANT OSCILLOSCOPE)
+         ====================================================================== -->
+    <section id="beyond" class="fade-in">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title" data-zh="研究之外 · 个人趣味" data-en="Beyond Research">研究之外 · 个人趣味</h2>
+        </div>
+        <span class="sec-note">Phaleristics · Vocaloid · Visual Novels</span>
+      </div>
+
+      <div class="beyond-grid">
+        <!-- Collector's Phaleristics Ribbon Cabinet with SVG Metallic Devices -->
+        <article class="curiosity-card">
+          <div>
+            <h3 class="curiosity-title" data-zh="历史勋赏研究 · Phaleristics" data-en="Phaleristics · Historical Orders &amp; Decorations">历史勋赏研究 · Phaleristics</h3>
+            <p class="curiosity-desc"
+               data-zh="对近现代各国勋章、奖章与略章体系抱有长期兴趣，着迷于波纹丝绸（moiré）配色比例、附缀星章与制度演变背后的历史脉络。轻点下方 4 枚法式略章标本查看考据简注："
+               data-en="An enduring interest in historical orders, medals, and ribbon bars — studying moiré silk ratios, metallic devices, and institutional history. Select a specimen below:">
+              对近现代各国勋章、奖章与略章体系抱有长期兴趣，着迷于波纹丝绸（moiré）配色比例、附缀星章与制度演变背后的历史脉络。轻点下方 4 枚法式略章标本查看考据简注：
+            </p>
+          </div>
+
+          <div>
+            <div class="ribbon-rack" role="group" aria-label="法式略章标本">
+              <button class="ribbon-specimen active" data-ribbon="legion">
+                <span class="ribbon-bar ribbon-legion">
+                  <!-- Miniature Crimson Rosette (Officier) -->
+                  <svg class="ribbon-device" viewBox="0 0 20 20">
+                    <circle cx="10" cy="10" r="6.5" fill="#8f1717" stroke="#f0c878" stroke-width="0.9" />
+                    <circle cx="10" cy="10" r="3.4" fill="#c92a2a" stroke="#f5deb3" stroke-width="0.6" stroke-dasharray="1.5 1" />
+                  </svg>
+                </span>
+                <span class="ribbon-label">Légion d'honneur</span>
+              </button>
+
+              <button class="ribbon-specimen" data-ribbon="palmes">
+                <span class="ribbon-bar ribbon-palmes">
+                  <!-- Miniature Silver Academic Palm -->
+                  <svg class="ribbon-device" viewBox="0 0 20 20">
+                    <path d="M10 16 C6 13, 5 8, 9 4 M10 16 C14 13, 15 8, 11 4" stroke="#e5e9f0" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="ribbon-label">Palmes académiques</span>
+              </button>
+
+              <button class="ribbon-specimen" data-ribbon="croix">
+                <span class="ribbon-bar ribbon-croix">
+                  <!-- Miniature Bronze Citation Star -->
+                  <svg class="ribbon-device" viewBox="0 0 20 20">
+                    <polygon points="10,3 12,8 17.5,8.2 13,11.6 14.6,17 10,13.8 5.4,17 7,11.6 2.5,8.2 8,8" fill="#c79553" stroke="#634218" stroke-width="0.7" />
+                  </svg>
+                </span>
+                <span class="ribbon-label">Croix de guerre</span>
+              </button>
+
+              <button class="ribbon-specimen" data-ribbon="merite">
+                <span class="ribbon-bar ribbon-merite">
+                  <!-- Miniature Blue Rosette -->
+                  <svg class="ribbon-device" viewBox="0 0 20 20">
+                    <circle cx="10" cy="10" r="6" fill="#13386b" stroke="#dbeafe" stroke-width="0.8" />
+                    <circle cx="10" cy="10" r="2.8" fill="#2563eb" />
+                  </svg>
+                </span>
+                <span class="ribbon-label">Ordre du Mérite</span>
+              </button>
+            </div>
+            <p class="ribbon-note" id="ribbonNote">
+              <strong>荣誉军团勋章（Légion d'honneur，1802）：</strong>拿破仑创立的法国最高荣誉，以纯绯红波纹丝绸（moire rouge）与军官级玫瑰结（rosette）闻名。
+            </p>
+          </div>
+        </article>
+
+        <!-- Vocaloid Production + Live Paper-Ink Oscilloscope & Formant Timbre -->
+        <article class="curiosity-card">
+          <div>
+            <h3 class="curiosity-title" data-zh="Vocaloid 音乐制作 &amp; 歌声合成" data-en="Vocaloid Production &amp; Voice Synthesis">Vocaloid 音乐制作 &amp; 歌声合成</h3>
+            <p class="curiosity-desc"
+               data-zh="业余时间喜欢折腾 Vocaloid 与基于 <code>so-vits-svc</code> 的歌声转换/合成制作。下方是一枚安静的纸上声学示波器：点击音阶或切换共振峰音色，可实时观察原生合成波形。"
+               data-en="Outside of engineering, I enjoy Vocaloid production and voice-conversion experiments with <code>so-vits-svc</code>. Tap the keys or switch to formant timbre below to watch a live ink waveform:">
+              业余时间喜欢折腾 Vocaloid 与基于 <code>so-vits-svc</code> 的歌声转换/合成制作。下方是一枚安静的纸上声学示波器：点击音阶或切换共振峰音色，可实时观察原生合成波形。
+            </p>
+          </div>
+
+          <div class="chime-box">
+            <div class="scope-wrap">
+              <canvas id="scopeCanvas" aria-label="实时合成波形示波器"></canvas>
+            </div>
+            <div class="chime-keys" id="chimeKeys" role="group" aria-label="迷你合成音阶">
+              <button class="chime-key" data-freq="261.63">C4</button>
+              <button class="chime-key" data-freq="293.66">D4</button>
+              <button class="chime-key" data-freq="329.63">E4</button>
+              <button class="chime-key" data-freq="392.00">G4</button>
+              <button class="chime-key" data-freq="440.00">A4</button>
+              <button class="chime-key" data-freq="523.25">C5</button>
+              <button class="chime-key" data-freq="587.33">D5</button>
+            </div>
+            <div class="chime-footer">
+              <div style="display: flex; gap: 0.35rem;">
+                <button class="tool-btn active" data-timbre="bell" style="padding: 0.18rem 0.5rem;" data-zh="清铃" data-en="Bell">清铃</button>
+                <button class="tool-btn" data-timbre="formant" style="padding: 0.18rem 0.5rem;" data-zh="共振峰 (Vocal)" data-en="Formant">共振峰 (Vocal)</button>
+              </div>
+              <button class="tool-btn" id="playPhraseBtn" style="padding: 0.18rem 0.55rem;" data-zh="播放乐句 ▸" data-en="Play Motif ▸">播放乐句 ▸</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MINIMAL FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+      <div>© 2026 孙圣尧 · Sun Shengyao · Shanghai, China</div>
+      <div class="footer-links">
+        <a href="mailto:sthfornothing@sjtu.edu.cn">Email</a>
+        <a href="https://github.com/shushuyang231" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://orcid.org/0009-0008-9175-8226" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="#top" data-zh="回到顶部 ↑" data-en="Back to Top ↑">回到顶部 ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Quiet Minimalist Quick Index (⌘K or /) -->
+  <div class="index-backdrop" id="indexBackdrop" role="dialog" aria-modal="true" aria-label="站内快捷索引">
+    <div class="index-modal">
+      <div class="index-input-row">
+        <span class="mono" style="color: var(--cobalt);">/</span>
+        <input type="text" class="index-input" id="indexInput" placeholder="跳转章节、切换纸张底色/语言，或打开链接..." autocomplete="off" />
+        <span class="mono" style="font-size: 0.68rem; color: var(--ink-3);">ESC</span>
+      </div>
+      <div class="index-list" id="indexList"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE ENGINES — PURE NATIVE ZERO-DEPENDENCY
+       ======================================================================== -->
+  <script>
+    (() => {
+      "use strict";
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+      /* Live Shanghai Geo-Clock */
+      (() => {
+        const geoEl = document.getElementById("liveGeoClock");
+        function tickClock() {
+          const ts = new Date().toTimeString().slice(0, 8);
+          geoEl.textContent = `31.02°N 121.43°E · SHANGHAI · ${ts}`;
+        }
+        tickClock();
+        setInterval(tickClock, 1000);
+      })();
+
+      /* ======================================================================
+         1. EX-LIBRIS MARGIN KINEMATICS SKETCH
+         ====================================================================== */
+      (() => {
+        const canvas = document.getElementById("exlibrisCanvas");
+        const ctx = canvas.getContext("2d");
+        const readout = document.getElementById("exlibrisReadout");
+
+        let W = 320, H = 248, dpr = 1;
+        let pointer = { x: -200, y: -200, inside: false };
+
+        const dots = Array.from({ length: 6 }, (_, i) => ({
+          x: 70 + (i % 3) * 85,
+          y: 66 + Math.floor(i / 3) * 108,
+          vx: (i % 2 === 0 ? 1 : -1) * (0.45 + (i % 3) * 0.16),
+          vy: (i % 3 === 0 ? 1 : -1) * (0.35 + (i % 2) * 0.2),
+          r: 10 + (i % 3) * 3
+        }));
+        const agent = { x: 40, y: 124, vx: 1.2, vy: 0, r: 7, trail: [] };
+        let targetSide = 1;
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = rect.width; H = rect.height;
+          canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        canvas.addEventListener("pointermove", (e) => {
+          const r = canvas.getBoundingClientRect();
+          pointer = { x: e.clientX - r.left, y: e.clientY - r.top, inside: true };
+        });
+        canvas.addEventListener("pointerleave", () => { pointer.inside = false; });
+        resize();
+        window.addEventListener("resize", resize);
+
+        let frame = 0;
+        function tick() {
+          frame++;
+          ctx.clearRect(0, 0, W, H);
+          const colCobalt = cssVar("--cobalt") || "#1d4e89";
+          const colVerm = cssVar("--vermilion") || "#b83b32";
+          const colSage = cssVar("--sage") || "#1d7466";
+
+          ctx.strokeStyle = "rgba(29, 78, 137, 0.08)";
+          ctx.lineWidth = 1;
+          for (let x = 32; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+          for (let y = 32; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+          const gx = targetSide > 0 ? W - 34 : 34;
+          const gy = H * 0.5 + Math.sin(frame * 0.012) * H * 0.2;
+
+          dots.forEach((d) => {
+            d.x += d.vx; d.y += d.vy;
+            if (d.x < d.r + 12 || d.x > W - d.r - 12) d.vx *= -1;
+            if (d.y < d.r + 12 || d.y > H - d.r - 12) d.vy *= -1;
+          });
+
+          let fx = (gx - agent.x) * 0.015, fy = (gy - agent.y) * 0.015, minD = 999;
+          const allObs = pointer.inside ? [...dots, { x: pointer.x, y: pointer.y, vx: 0, vy: 0, r: 16 }] : dots;
+          allObs.forEach((o) => {
+            const dx = agent.x - (o.x + o.vx * 8), dy = agent.y - (o.y + o.vy * 8);
+            const dist = Math.hypot(dx, dy) + 0.01;
+            const clr = Math.hypot(agent.x - o.x, agent.y - o.y) - agent.r - o.r;
+            if (clr < minD) minD = clr;
+            const safe = agent.r + o.r + 34;
+            if (dist < safe) {
+              const push = Math.pow((safe - dist) / safe, 1.7) * 0.78;
+              fx += ((dx / dist) * 0.8 - (dy / dist) * 0.5) * push;
+              fy += ((dy / dist) * 0.8 + (dx / dist) * 0.5) * push;
+            }
+          });
+
+          agent.vx = (agent.vx + fx) * 0.92; agent.vy = (agent.vy + fy) * 0.92;
+          const spd = Math.hypot(agent.vx, agent.vy);
+          if (spd > 1.9) { agent.vx = (agent.vx / spd) * 1.9; agent.vy = (agent.vy / spd) * 1.9; }
+          agent.x = clamp(agent.x + agent.vx, 12, W - 12); agent.y = clamp(agent.y + agent.vy, 12, H - 12);
+          agent.trail.push({ x: agent.x, y: agent.y });
+          if (agent.trail.length > 64) agent.trail.shift();
+          if (Math.hypot(agent.x - gx, agent.y - gy) < 16) targetSide *= -1;
+
+          if (agent.trail.length > 2) {
+            ctx.beginPath();
+            ctx.moveTo(agent.trail[0].x, agent.trail[0].y);
+            for (let i = 1; i < agent.trail.length; i++) ctx.lineTo(agent.trail[i].x, agent.trail[i].y);
+            ctx.strokeStyle = colCobalt; ctx.globalAlpha = 0.52; ctx.lineWidth = 1.6; ctx.stroke(); ctx.globalAlpha = 1;
+          }
+
+          ctx.strokeStyle = colSage; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(gx, gy, 6.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(gx - 10, gy); ctx.lineTo(gx + 10, gy); ctx.moveTo(gx, gy - 10); ctx.lineTo(gx, gy + 10); ctx.stroke();
+
+          dots.forEach((d) => {
+            ctx.strokeStyle = "rgba(184, 59, 50, 0.25)"; ctx.setLineDash([2, 2]);
+            ctx.beginPath(); ctx.arc(d.x, d.y, d.r + 7, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = "rgba(184, 59, 50, 0.11)"; ctx.strokeStyle = colVerm; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + d.vx * 18, d.y + d.vy * 18); ctx.stroke();
+          });
+
+          if (pointer.inside) {
+            ctx.strokeStyle = "rgba(154, 111, 37, 0.55)"; ctx.setLineDash([3, 3]);
+            ctx.beginPath(); ctx.arc(pointer.x, pointer.y, 18, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          }
+
+          ctx.fillStyle = colCobalt; ctx.beginPath(); ctx.arc(agent.x, agent.y, agent.r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fffefa"; ctx.beginPath(); ctx.arc(agent.x, agent.y, 2.3, 0, Math.PI * 2); ctx.fill();
+
+          if (frame % 15 === 0) readout.textContent = `d_min: ${Math.max(0, minD / 24).toFixed(2)}m`;
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
+
+      /* ======================================================================
+         2. FIG. 1: DYNAMIC AVOIDANCE BENCHMARK WITH SIDE-BY-SIDE RACE MODE
+         ====================================================================== */
+      const BenchmarkFig = (() => {
+        const box = document.getElementById("benchBox");
+        const canvas = document.getElementById("benchCanvas");
+        const ctx = canvas.getContext("2d");
+        const plotCanvas = document.getElementById("plotCanvas");
+        const pctx = plotCanvas.getContext("2d");
+
+        const plannerMeta = {
+          race: {
+            zhTitle: "同场对照评测：速度预判 vs 静态势场",
+            enTitle: "Side-by-Side Race: VO-Aware vs Static APF",
+            zhDesc: "蓝色实心机器人（VO 速度预判）与琥珀色对照机器人（Static APF）共享完全相同的动态障碍与目标点，直观展示基准环境如何暴露算法在动态场景下的安全间距差异。",
+            enDesc: "Solid Cobalt (VO-Aware) and Brass Outline (Static APF) navigate the exact same dynamic obstacles simultaneously, revealing safety-margin gaps in real time."
+          },
+          vo: {
+            zhTitle: "速度预判规划器 (Velocity-Aware VO)",
+            enTitle: "Velocity-Aware Planner (VO)",
+            zhDesc: "结合相对速度估计最近接近时间 t_CPA，提前预判障碍交汇点并沿切线平滑绕行，在动态走廊和交叉场景下保持稳定安全余量。",
+            enDesc: "Uses relative velocity to compute time-to-closest-approach (t_CPA), anticipating crossings and carving smooth tangential arcs."
+          },
+          apf: {
+            zhTitle: "静态人工势场 (Static Snapshot APF)",
+            enTitle: "Static Potential Field (APF)",
+            zhDesc: "仅依据障碍物当前位置计算排斥力，忽略速度趋势。在高速交叉拦截场景下容易出现反应滞后、贴边急刹或侵入安全边界。",
+            enDesc: "Computes repulsion purely from instantaneous positions without velocity lookahead — lagging under fast crossing obstacles."
+          },
+          conservative: {
+            zhTitle: "保守高余量策略 (Conservative Margin)",
+            enTitle: "Conservative High-Margin Planner",
+            zhDesc: "扩大安全膨胀半径并降低接近速度，显著提高最小安全间距，但代价是更长的绕行路径与更低的通行效率。",
+            enDesc: "Enforces a larger safety envelope and speed throttling — maximizing clearance at the cost of longer detours."
+          }
+        };
+
+        let W = 600, H = 415, dpr = 1;
+        let planner = "race";
+        let scenario = "corridor";
+        let paused = false;
+        let obstacles = [];
+        let draggingGoal = false;
+
+        const makeBot = () => ({ x: 64, y: 205, vx: 0, vy: 0, r: 11, heading: 0, trail: [], clrHist: [], goals: 0, colTicks: 0, breaches: 0, inBreach: false });
+        let botA = makeBot(); // Primary (VO / APF / Conservative)
+        let botB = makeBot(); // Race rival (Static APF)
+        const goal = { x: 530, y: 205, r: 10 };
+        let totalTicks = 0;
+
+        function resize() {
+          const rect = box.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = rect.width; H = rect.height;
+          canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const prect = plotCanvas.parentElement.getBoundingClientRect();
+          const pw = Math.max(140, prect.width - 22);
+          plotCanvas.width = Math.floor(pw * dpr);
+          plotCanvas.height = Math.floor(84 * dpr);
+          pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          goal.x = clamp(goal.x, 24, W - 24); goal.y = clamp(goal.y, 24, H - 24);
+        }
+
+        function updatePlannerText() {
+          const lang = document.documentElement.lang === "en" ? "en" : "zh";
+          const m = plannerMeta[planner];
+          document.getElementById("plannerTitle").textContent = lang === "en" ? m.enTitle : m.zhTitle;
+          document.getElementById("plannerDesc").textContent = lang === "en" ? m.enDesc : m.zhDesc;
+          const isRace = planner === "race";
+          document.getElementById("legendGhost").style.display = isRace ? "inline" : "none";
+          document.getElementById("plotHeaderLbl").textContent = isRace
+            ? "CLEARANCE d_min(t) · VO (BLUE) vs APF (BRASS)"
+            : "CLEARANCE d_min(t) & SAFETY THRESHOLD";
+          document.getElementById("mGoalsLbl").textContent = isRace ? "Goals (VO / APF)" : "Goals Reached";
+          document.getElementById("mBreachLbl").textContent = isRace ? "Breaches (VO / APF)" : "Margin Breaches";
+        }
+
+        function addObs(x, y, vx, vy, r) { obstacles.push({ x, y, vx, vy, r }); }
+
+        function loadScene(sc) {
+          scenario = sc;
+          obstacles = [];
+          totalTicks = 0;
+          botA = makeBot(); botB = makeBot();
+          botA.x = W * 0.1; botA.y = H * 0.5;
+          botB.x = W * 0.1; botB.y = H * 0.5;
+          goal.x = W * 0.89; goal.y = H * 0.5;
+
+          if (sc === "corridor") {
+            for (let i = 0; i < 9; i++) {
+              const dir = i % 2 === 0 ? -1 : 1;
+              addObs(
+                W * (0.24 + (i % 5) * 0.13),
+                H * (0.2 + Math.floor(i / 5) * 0.45 + ((i * 37) % 10 - 5) * 0.025),
+                dir * (1.05 + (i % 3) * 0.32),
+                ((i % 3) - 1) * 0.35,
+                13 + (i % 3) * 3
+              );
+            }
+          } else if (sc === "crossing") {
+            for (let i = 0; i < 8; i++) {
+              const dir = i % 2 === 0 ? 1 : -1;
+              addObs(
+                W * (0.24 + i * 0.072),
+                dir > 0 ? 46 + (i % 3) * 38 : H - 46 - (i % 3) * 38,
+                ((i % 3) - 1) * 0.25,
+                dir * (1.55 + (i % 3) * 0.35),
+                14 + (i % 2) * 3
+              );
+            }
+          } else {
+            for (let i = 0; i < 13; i++) {
+              const ang = i * 2.39996;
+              const spd = 1.0 + (i % 4) * 0.36;
+              addObs(
+                W * (0.24 + ((i * 29) % 54) * 0.01),
+                48 + ((i * 53) % (H - 96)),
+                Math.cos(ang) * spd, Math.sin(ang) * spd,
+                12 + (i % 3) * 3
+              );
+            }
+          }
+
+          document.querySelectorAll("[data-scen]").forEach((b) => {
+            b.classList.toggle("active-vermilion", b.dataset.scen === sc);
+          });
+        }
+
+        function setPlanner(p) {
+          planner = p;
+          document.querySelectorAll("[data-planner]").forEach((b) => {
+            b.classList.remove("active", "active-race");
+            if (b.dataset.planner === p) b.classList.add(p === "race" ? "active-race" : "active");
+          });
+          updatePlannerText();
+          loadScene(scenario);
+        }
+
+        function castRay(ox, oy, dx, dy, maxR) {
+          let best = maxR, hit = false;
+          for (let i = 0; i < obstacles.length; i++) {
+            const o = obstacles[i];
+            const fx = ox - o.x, fy = oy - o.y;
+            const b = 2 * (fx * dx + fy * dy);
+            const c = fx * fx + fy * fy - o.r * o.r;
+            const d = b * b - 4 * c;
+            if (d >= 0) {
+              const t = (-b - Math.sqrt(d)) * 0.5;
+              if (t > 0 && t < best) { best = t; hit = true; }
+            }
+          }
+          return { dist: best, hit };
+        }
+
+        function stepBot(bot, mode) {
+          const gdx = goal.x - bot.x, gdy = goal.y - bot.y;
+          const gdist = Math.hypot(gdx, gdy) + 0.001;
+          const maxSpd = mode === "conservative" ? 2.05 : 2.85;
+          let fx = (gdx / gdist) * (mode === "conservative" ? 0.2 : 0.28);
+          let fy = (gdy / gdist) * (mode === "conservative" ? 0.2 : 0.28);
+          const safePad = mode === "conservative" ? 72 : mode === "vo" ? 50 : 36;
+
+          for (let i = 0; i < obstacles.length; i++) {
+            const o = obstacles[i];
+            let tx = o.x, ty = o.y;
+            if (mode !== "apf") {
+              const rx = o.x - bot.x, ry = o.y - bot.y;
+              const rvx = o.vx - bot.vx, rvy = o.vy - bot.vy;
+              const rv2 = rvx * rvx + rvy * rvy + 0.001;
+              const tcpa = clamp(-(rx * rvx + ry * rvy) / rv2, 0, mode === "conservative" ? 32 : 24);
+              tx = o.x + o.vx * tcpa * 0.72;
+              ty = o.y + o.vy * tcpa * 0.72;
+            }
+            const dx = bot.x - tx, dy = bot.y - ty;
+            const d = Math.hypot(dx, dy) + 0.01;
+            const safeDist = bot.r + o.r + safePad;
+            if (d < safeDist) {
+              const k = Math.pow((safeDist - d) / safeDist, 1.85) * (mode === "apf" ? 0.92 : 1.55);
+              const nx = dx / d, ny = dy / d;
+              if (mode === "apf") { fx += nx * k; fy += ny * k; }
+              else { fx += (nx * 0.76 - ny * 0.64) * k; fy += (ny * 0.76 + nx * 0.64) * k; }
+            }
+          }
+
+          const m = 26;
+          if (bot.x < m) fx += (m - bot.x) * 0.05;
+          if (bot.x > W - m) fx -= (bot.x - (W - m)) * 0.05;
+          if (bot.y < m) fy += (m - bot.y) * 0.05;
+          if (bot.y > H - m) fy -= (bot.y - (H - m)) * 0.05;
+
+          bot.vx = (bot.vx + fx) * 0.92; bot.vy = (bot.vy + fy) * 0.92;
+          const spd = Math.hypot(bot.vx, bot.vy);
+          if (spd > maxSpd) { bot.vx = (bot.vx / spd) * maxSpd; bot.vy = (bot.vy / spd) * maxSpd; }
+          bot.x = clamp(bot.x + bot.vx, bot.r + 8, W - bot.r - 8);
+          bot.y = clamp(bot.y + bot.vy, bot.r + 8, H - bot.r - 8);
+          if (spd > 0.08) bot.heading = Math.atan2(bot.vy, bot.vx);
+
+          bot.trail.push({ x: bot.x, y: bot.y });
+          if (bot.trail.length > 86) bot.trail.shift();
+
+          let minClr = 999;
+          obstacles.forEach((o) => {
+            const c = Math.hypot(bot.x - o.x, bot.y - o.y) - bot.r - o.r;
+            if (c < minClr) minClr = c;
+          });
+          if (minClr < 0) bot.colTicks++;
+          if (minClr < 12) {
+            if (!bot.inBreach) { bot.breaches++; bot.inBreach = true; }
+          } else { bot.inBreach = false; }
+
+          const reached = Math.hypot(bot.x - goal.x, bot.y - goal.y) < bot.r + goal.r + 6;
+          return { minClr, spd, reached };
+        }
+
+        function drawPlot() {
+          const pw = plotCanvas.width / dpr, ph = plotCanvas.height / dpr;
+          pctx.clearRect(0, 0, pw, ph);
+
+          const threshY = ph * 0.75;
+          pctx.strokeStyle = "rgba(184, 59, 50, 0.42)"; pctx.setLineDash([3, 3]);
+          pctx.beginPath(); pctx.moveTo(0, threshY); pctx.lineTo(pw, threshY); pctx.stroke();
+          pctx.setLineDash([]);
+
+          const drawSeries = (hist, color, fill, dash) => {
+            if (hist.length < 2) return;
+            pctx.beginPath();
+            for (let i = 0; i < hist.length; i++) {
+              const x = (i / 119) * pw;
+              const y = ph - (clamp(hist[i], 0, 2.2) / 2.2) * (ph - 8) - 4;
+              i === 0 ? pctx.moveTo(x, y) : pctx.lineTo(x, y);
+            }
+            if (dash) pctx.setLineDash(dash);
+            pctx.strokeStyle = color; pctx.lineWidth = 1.55; pctx.stroke();
+            pctx.setLineDash([]);
+            if (fill) {
+              pctx.lineTo(((hist.length - 1) / 119) * pw, ph);
+              pctx.lineTo(0, ph); pctx.closePath();
+              pctx.fillStyle = fill; pctx.fill();
+            }
+          };
+
+          if (planner === "race") drawSeries(botB.clrHist, cssVar("--brass") || "#9a6f25", null, [3, 2]);
+          drawSeries(botA.clrHist, cssVar("--cobalt") || "#1d4e89", "rgba(29, 78, 137, 0.075)", null);
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          const r = canvas.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          if (Math.hypot(x - goal.x, y - goal.y) < 24) { draggingGoal = true; return; }
+          const ang = Math.random() * Math.PI * 2;
+          addObs(x, y, Math.cos(ang) * 1.6, Math.sin(ang) * 1.6, 14);
+          if (obstacles.length > 22) obstacles.shift();
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!draggingGoal) return;
+          const r = canvas.getBoundingClientRect();
+          goal.x = clamp(e.clientX - r.left, 22, W - 22);
+          goal.y = clamp(e.clientY - r.top, 22, H - 22);
+        });
+        window.addEventListener("pointerup", () => { draggingGoal = false; });
+
+        resize();
+        window.addEventListener("resize", resize);
+        loadScene("corridor");
+        updatePlannerText();
+
+        let frame = 0;
+        function tick() {
+          frame++;
+          const colCobalt = cssVar("--cobalt") || "#1d4e89";
+          const colVerm = cssVar("--vermilion") || "#b83b32";
+          const colBrass = cssVar("--brass") || "#9a6f25";
+          const colSage = cssVar("--sage") || "#1d7466";
+
+          if (!paused) {
+            obstacles.forEach((o) => {
+              o.x += o.vx; o.y += o.vy;
+              const p = o.r + 10;
+              if (o.x < p) { o.x = p; o.vx = Math.abs(o.vx); }
+              if (o.x > W - p) { o.x = W - p; o.vx = -Math.abs(o.vx); }
+              if (o.y < p) { o.y = p; o.vy = Math.abs(o.vy); }
+              if (o.y > H - p) { o.y = H - p; o.vy = -Math.abs(o.vy); }
+            });
+
+            totalTicks++;
+            const modeA = planner === "race" ? "vo" : planner;
+            const resA = stepBot(botA, modeA);
+            const resB = planner === "race" ? stepBot(botB, "apf") : null;
+
+            if (resA.reached || (resB && resB.reached)) {
+              if (resA.reached) botA.goals++;
+              if (resB && resB.reached) botB.goals++;
+              goal.x = goal.x > W * 0.5 ? W * (0.1 + Math.random() * 0.12) : W * (0.78 + Math.random() * 0.12);
+              goal.y = H * (0.2 + Math.random() * 0.6);
+            }
+
+            if (frame % 4 === 0) {
+              const clrA = Math.max(0, resA.minClr / 34);
+              botA.clrHist.push(clrA); if (botA.clrHist.length > 120) botA.clrHist.shift();
+              if (resB) {
+                const clrB = Math.max(0, resB.minClr / 34);
+                botB.clrHist.push(clrB); if (botB.clrHist.length > 120) botB.clrHist.shift();
+              }
+              drawPlot();
+              document.getElementById("plotLiveClr").textContent = `${clrA.toFixed(2)} m`;
+              document.getElementById("mSafeRate").textContent = `${(100 * (1 - botA.colTicks / Math.max(1, totalTicks))).toFixed(1)}%`;
+              document.getElementById("mGoals").textContent = planner === "race" ? `${botA.goals} / ${botB.goals}` : String(botA.goals);
+              document.getElementById("mSpeed").textContent = `${(resA.spd * 0.65).toFixed(2)} m/s`;
+              document.getElementById("mNearMiss").textContent = planner === "race" ? `${botA.breaches} / ${botB.breaches}` : String(botA.breaches);
+              document.getElementById("simStepMeta").textContent = `60 Hz · ${obstacles.length} dynamic obstacles`;
+            }
+          }
+
+          ctx.clearRect(0, 0, W, H);
+          ctx.strokeStyle = "rgba(29, 78, 137, 0.065)"; ctx.lineWidth = 1;
+          for (let gx = 40; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+          for (let gy = 40; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+          const showLidar = document.getElementById("chkLidar").checked;
+          const showPred = document.getElementById("chkPred").checked;
+          const showTraj = document.getElementById("chkTraj").checked;
+
+          if (showLidar) {
+            for (let b = 0; b < 24; b++) {
+              const ang = (b / 24) * Math.PI * 2;
+              const dx = Math.cos(ang), dy = Math.sin(ang);
+              const res = castRay(botA.x, botA.y, dx, dy, 155);
+              const ex = botA.x + dx * res.dist, ey = botA.y + dy * res.dist;
+              ctx.strokeStyle = res.hit ? "rgba(29, 78, 137, 0.22)" : "rgba(29, 78, 137, 0.055)";
+              ctx.lineWidth = 0.9;
+              ctx.beginPath(); ctx.moveTo(botA.x, botA.y); ctx.lineTo(ex, ey); ctx.stroke();
+              if (res.hit) {
+                ctx.fillStyle = colVerm;
+                ctx.beginPath(); ctx.arc(ex, ey, 2.1, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+          }
+
+          if (showTraj) {
+            if (planner === "race" && botB.trail.length > 2) {
+              ctx.beginPath(); ctx.moveTo(botB.trail[0].x, botB.trail[0].y);
+              for (let i = 1; i < botB.trail.length; i++) ctx.lineTo(botB.trail[i].x, botB.trail[i].y);
+              ctx.strokeStyle = colBrass; ctx.globalAlpha = 0.45; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.6; ctx.stroke();
+              ctx.setLineDash([]); ctx.globalAlpha = 1;
+            }
+            if (botA.trail.length > 2) {
+              ctx.beginPath(); ctx.moveTo(botA.trail[0].x, botA.trail[0].y);
+              for (let i = 1; i < botA.trail.length; i++) ctx.lineTo(botA.trail[i].x, botA.trail[i].y);
+              ctx.strokeStyle = colCobalt; ctx.globalAlpha = 0.55; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+            }
+          }
+
+          // Goal crosshair
+          ctx.strokeStyle = colCobalt; ctx.fillStyle = "rgba(29, 78, 137, 0.11)"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(goal.x, goal.y, goal.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(goal.x - 15, goal.y); ctx.lineTo(goal.x + 15, goal.y); ctx.moveTo(goal.x, goal.y - 15); ctx.lineTo(goal.x, goal.y + 15); ctx.stroke();
+
+          // Dynamic obstacles
+          obstacles.forEach((o) => {
+            if (showPred) {
+              const fx = o.x + o.vx * 18, fy = o.y + o.vy * 18;
+              ctx.strokeStyle = "rgba(184, 59, 50, 0.34)"; ctx.setLineDash([3, 3]);
+              ctx.beginPath(); ctx.arc(fx, fy, o.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+              ctx.strokeStyle = colVerm; ctx.lineWidth = 1.2;
+              ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(fx, fy); ctx.stroke();
+            }
+            ctx.fillStyle = "rgba(184, 59, 50, 0.11)"; ctx.strokeStyle = colVerm; ctx.lineWidth = 1.45;
+            ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          });
+
+          // Draw Rival Ghost Bot (Static APF) in Race Mode
+          if (planner === "race") {
+            ctx.save();
+            ctx.translate(botB.x, botB.y); ctx.rotate(botB.heading);
+            ctx.fillStyle = "rgba(154, 111, 37, 0.14)";
+            ctx.strokeStyle = botB.inBreach ? colVerm : colBrass;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(0, 0, botB.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = colBrass;
+            ctx.beginPath(); ctx.moveTo(botB.r - 2.5, 0); ctx.lineTo(-4, -4); ctx.lineTo(-2, 0); ctx.lineTo(-4, 4); ctx.closePath(); ctx.fill();
+            ctx.restore();
+          }
+
+          // Draw Primary Ego Robot
+          ctx.save();
+          ctx.translate(botA.x, botA.y); ctx.rotate(botA.heading);
+          ctx.strokeStyle = botA.inBreach ? colVerm : colSage;
+          ctx.globalAlpha = 0.5; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.arc(0, 0, botA.r + 12, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]); ctx.globalAlpha = 1;
+          ctx.fillStyle = botA.inBreach ? colVerm : colCobalt;
+          ctx.beginPath(); ctx.arc(0, 0, botA.r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fffefa";
+          ctx.beginPath(); ctx.moveTo(botA.r - 2.5, 0); ctx.lineTo(-4.5, -4.5); ctx.lineTo(-2, 0); ctx.lineTo(-4.5, 4.5); ctx.closePath(); ctx.fill();
+          ctx.restore();
+
+          requestAnimationFrame(tick);
+        }
+
+        document.querySelectorAll("[data-planner]").forEach((b) => b.addEventListener("click", () => setPlanner(b.dataset.planner)));
+        document.querySelectorAll("[data-scen]").forEach((b) => b.addEventListener("click", () => loadScene(b.dataset.scen)));
+        document.getElementById("simPauseBtn").addEventListener("click", (e) => {
+          paused = !paused; e.currentTarget.textContent = paused ? "▶" : "⏸";
+        });
+        document.getElementById("simResetBtn").addEventListener("click", () => loadScene(scenario));
+
+        requestAnimationFrame(tick);
+        return { updatePlannerText };
+      })();
+
+      const VoFig = (() => {
+        const box = document.getElementById("voBox");
+        const canvas = document.getElementById("voCanvas");
+        const ctx = canvas.getContext("2d");
+        const badge = document.getElementById("voStatusBadge");
+        const mathLive = document.getElementById("voMathLive");
+
+        let W = 440, H = 315, dpr = 1, dragging = null;
+        const A = { x: 92, y: 215, r: 14 }, B = { x: 265, y: 118, r: 24 };
+        const vA = { dx: 96, dy: -66 }, vB = { dx: -44, dy: 26 };
+
+        function resize() {
+          const rect = box.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = rect.width; H = rect.height;
+          canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          A.x = W * 0.22; A.y = H * 0.72; B.x = W * 0.64; B.y = H * 0.36;
+          render();
+        }
+
+        function drawArrow(x1, y1, x2, y2, color, width = 2) {
+          const ang = Math.atan2(y2 - y1, x2 - x1);
+          ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - 9 * Math.cos(ang - 0.42), y2 - 9 * Math.sin(ang - 0.42));
+          ctx.lineTo(x2 - 9 * Math.cos(ang + 0.42), y2 - 9 * Math.sin(ang + 0.42));
+          ctx.closePath(); ctx.fill();
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, W, H);
+          const colCobalt = cssVar("--cobalt") || "#1d4e89";
+          const colVerm = cssVar("--vermilion") || "#b83b32";
+
+          ctx.strokeStyle = "rgba(29, 78, 137, 0.06)"; ctx.lineWidth = 1;
+          for (let x = 28; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+          for (let y = 28; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+          const R = A.r + B.r;
+          const rx = B.x - A.x, ry = B.y - A.y;
+          const distAB = Math.hypot(rx, ry);
+          const baseAng = Math.atan2(ry, rx);
+          const halfCone = Math.asin(clamp(R / Math.max(distAB, R + 1), -0.99, 0.99));
+          const apexX = A.x + vB.dx, apexY = A.y + vB.dy;
+          const coneLen = 360, a1 = baseAng - halfCone, a2 = baseAng + halfCone;
+
+          ctx.fillStyle = "rgba(184, 59, 50, 0.11)";
+          ctx.strokeStyle = "rgba(184, 59, 50, 0.55)"; ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(apexX, apexY);
+          ctx.lineTo(apexX + Math.cos(a1) * coneLen, apexY + Math.sin(a1) * coneLen);
+          ctx.lineTo(apexX + Math.cos(a2) * coneLen, apexY + Math.sin(a2) * coneLen);
+          ctx.closePath(); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(apexX, apexY); ctx.lineTo(apexX + Math.cos(a1) * coneLen, apexY + Math.sin(a1) * coneLen);
+          ctx.moveTo(apexX, apexY); ctx.lineTo(apexX + Math.cos(a2) * coneLen, apexY + Math.sin(a2) * coneLen);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(184, 59, 50, 0.38)"; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.arc(B.x, B.y, R, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(apexX, apexY); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "rgba(184, 59, 50, 0.13)"; ctx.strokeStyle = colVerm; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(B.x, B.y, B.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          drawArrow(B.x, B.y, B.x + vB.dx, B.y + vB.dy, colVerm, 2);
+
+          ctx.fillStyle = colCobalt;
+          ctx.beginPath(); ctx.arc(A.x, A.y, A.r, 0, Math.PI * 2); ctx.fill();
+          drawArrow(A.x, A.y, A.x + vA.dx, A.y + vA.dy, colCobalt, 2.2);
+
+          [
+            { x: A.x + vA.dx, y: A.y + vA.dy, col: colCobalt, lbl: "v_A" },
+            { x: B.x + vB.dx, y: B.y + vB.dy, col: colVerm, lbl: "v_B" }
+          ].forEach((h) => {
+            ctx.strokeStyle = h.col; ctx.fillStyle = "#fffefa"; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(h.x, h.y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = h.col; ctx.font = "600 11px monospace";
+            ctx.fillText(h.lbl, h.x + 9, h.y - 6);
+          });
+
+          ctx.fillStyle = "#fffefa"; ctx.font = "600 10px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("A", A.x, A.y);
+          ctx.fillStyle = colVerm; ctx.fillText("B", B.x, B.y);
+          ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+          const vrx = vA.dx - vB.dx, vry = vA.dy - vB.dy;
+          const tcpa = Math.max(0, (rx * vrx + ry * vry) / (vrx * vrx + vry * vry + 0.0001));
+          const dcpa = Math.hypot(rx - vrx * tcpa, ry - vry * tcpa);
+          const willCollide = tcpa > 0 && dcpa < R;
+
+          mathLive.textContent = `t_CPA = ${tcpa.toFixed(2)} s · d_CPA = ${(dcpa / 30).toFixed(2)} m (R = ${(R / 30).toFixed(2)} m)`;
+          badge.className = willCollide ? "vo-status-badge collide" : "vo-status-badge safe";
+          badge.textContent = willCollide ? "● v_A ∈ VO(A|B) · COLLISION PREDICTED" : "● v_A ∉ VO(A|B) · ADMISSIBLE & SAFE";
+        }
+
+        function local(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+        canvas.addEventListener("pointerdown", (e) => {
+          const p = local(e);
+          if (Math.hypot(p.x - (A.x + vA.dx), p.y - (A.y + vA.dy)) < 22) dragging = "vA";
+          else if (Math.hypot(p.x - (B.x + vB.dx), p.y - (B.y + vB.dy)) < 22) dragging = "vB";
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const p = local(e);
+          if (dragging === "vA") { vA.dx = clamp(p.x - A.x, -120, 190); vA.dy = clamp(p.y - A.y, -170, 90); }
+          else { vB.dx = clamp(p.x - B.x, -140, 120); vB.dy = clamp(p.y - B.y, -90, 140); }
+          render();
+        });
+        window.addEventListener("pointerup", () => { dragging = null; });
+
+        resize();
+        window.addEventListener("resize", resize);
+        return { render };
+      })();
+
+      /* ======================================================================
+         4. PHALERISTICS CABINET + VOCALOID FORMANT OSCILLOSCOPE SYNTH
+         ====================================================================== */
+      const ribbonCopy = {
+        legion: {
+          zh: "<strong>荣誉军团勋章（Légion d'honneur，1802）：</strong>拿破仑创立的法国最高荣誉，以纯绯红波纹丝绸（moire rouge）与军官级玫瑰结（rosette）闻名。",
+          en: "<strong>Légion d'honneur (1802):</strong> France's premier order of merit instituted by Napoleon, distinguished by its solid crimson moiré silk and Officer rosette."
+        },
+        palmes: {
+          zh: "<strong>学术棕榈勋章（Ordre des Palmes académiques，1808）：</strong>全球历史最悠久的民用学术勋赏之一，紫罗兰色略章配银质棕榈枝表彰科教贡献。",
+          en: "<strong>Ordre des Palmes académiques (1808):</strong> One of the oldest civil orders honoring scholarship, recognized by its violet silk and silver palm motif."
+        },
+        croix: {
+          zh: "<strong>战争十字勋章（Croix de guerre，1915）：</strong>深绿底配七道纤细红纹，略章上附缀的铜星、银星或棕榈叶精确区分通令嘉奖层级。",
+          en: "<strong>Croix de guerre (1915):</strong> Dark-green ribbon with seven narrow crimson pinstripes; bronze/silver stars and palms denote citation rank."
+        },
+        merite: {
+          zh: "<strong>国家功绩勋章（Ordre national du Mérite，1963）：</strong>由戴高乐整合多项旧部级勋章创立，以标志性的“法兰西蓝（bleu de France）”波纹丝绸著称。",
+          en: "<strong>Ordre national du Mérite (1963):</strong> Established by Charles de Gaulle to unify earlier ministerial orders, worn on signature French-blue moiré silk."
+        }
+      };
+      let activeRibbon = "legion";
+      function updateRibbonText() {
+        const lang = document.documentElement.lang === "en" ? "en" : "zh";
+        document.getElementById("ribbonNote").innerHTML = ribbonCopy[activeRibbon][lang];
+      }
+      document.querySelectorAll(".ribbon-specimen").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeRibbon = btn.dataset.ribbon;
+          document.querySelectorAll(".ribbon-specimen").forEach((b) => b.classList.toggle("active", b === btn));
+          updateRibbonText();
+        });
+      });
+
+      // Miniature Web Audio + Real-Time Paper-Ink Oscilloscope (Bell & Vocal Formant)
+      let audioCtx = null, analyser = null, timeBuf = null, timbre = "bell";
+      const scopeCanvas = document.getElementById("scopeCanvas");
+      const sctx = scopeCanvas.getContext("2d");
+      let scopeW = 320, scopeH = 44, scopeDpr = 1, energyEnv = 0;
+
+      function resizeScope() {
+        const r = scopeCanvas.parentElement.getBoundingClientRect();
+        scopeDpr = Math.min(window.devicePixelRatio || 1, 2);
+        scopeW = r.width; scopeH = r.height;
+        scopeCanvas.width = Math.floor(scopeW * scopeDpr);
+        scopeCanvas.height = Math.floor(scopeH * scopeDpr);
+        sctx.setTransform(scopeDpr, 0, 0, scopeDpr, 0, 0);
+      }
+      resizeScope();
+      window.addEventListener("resize", resizeScope);
+
+      function drawScope() {
+        sctx.clearRect(0, 0, scopeW, scopeH);
+        const mid = scopeH * 0.5;
+        sctx.strokeStyle = "rgba(23, 25, 29, 0.08)";
+        sctx.beginPath(); sctx.moveTo(0, mid); sctx.lineTo(scopeW, mid); sctx.stroke();
+
+        sctx.beginPath();
+        if (analyser && timeBuf && energyEnv > 0.01) {
+          analyser.getByteTimeDomainData(timeBuf);
+          for (let i = 0; i < timeBuf.length; i++) {
+            const x = (i / (timeBuf.length - 1)) * scopeW;
+            const y = mid + ((timeBuf[i] - 128) / 128) * (scopeH * 0.44);
+            i === 0 ? sctx.moveTo(x, y) : sctx.lineTo(x, y);
+          }
+          energyEnv *= 0.965;
+        } else {
+          sctx.moveTo(0, mid); sctx.lineTo(scopeW, mid);
+        }
+        sctx.strokeStyle = cssVar("--cobalt") || "#1d4e89";
+        sctx.lineWidth = 1.5;
+        sctx.stroke();
+        requestAnimationFrame(drawScope);
+      }
+      requestAnimationFrame(drawScope);
+
+      function playNote(freq, btnEl) {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            timeBuf = new Uint8Array(analyser.frequencyBinCount);
+            analyser.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          energyEnv = 1;
+          const now = audioCtx.currentTime;
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+
+          if (timbre === "formant") {
+            // Soft sawtooth routed through dual vowel-formant bandpass filters ("Ah" / "Oo")
+            const osc = audioCtx.createOscillator();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now);
+            const f1 = audioCtx.createBiquadFilter(); f1.type = "bandpass"; f1.frequency.value = 720; f1.Q.value = 5.5;
+            const f2 = audioCtx.createBiquadFilter(); f2.type = "bandpass"; f2.frequency.value = 1180; f2.Q.value = 6.5;
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.045);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+            osc.connect(f1); osc.connect(f2); f1.connect(gain); f2.connect(gain);
+            gain.connect(analyser);
+            osc.start(now); osc.stop(now + 0.76);
+          } else {
+            const osc1 = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator();
+            osc1.type = "sine"; osc1.frequency.setValueAtTime(freq, now);
+            osc2.type = "triangle"; osc2.frequency.setValueAtTime(freq * 2, now);
+            const g2 = audioCtx.createGain(); g2.gain.value = 0.14;
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+            osc1.connect(gain); osc2.connect(g2); g2.connect(gain); gain.connect(analyser);
+            osc1.start(now); osc2.start(now); osc1.stop(now + 0.7); osc2.stop(now + 0.7);
+          }
+        } catch (_) {}
+        if (btnEl) { btnEl.classList.add("hit"); setTimeout(() => btnEl.classList.remove("hit"), 180); }
+      }
+
+      document.querySelectorAll("[data-timbre]").forEach((b) => {
+        b.addEventListener("click", () => {
+          timbre = b.dataset.timbre;
+          document.querySelectorAll("[data-timbre]").forEach((x) => x.classList.toggle("active", x === b));
+        });
+      });
+      const keyBtns = Array.from(document.querySelectorAll(".chime-key"));
+      keyBtns.forEach((btn) => btn.addEventListener("click", () => playNote(parseFloat(btn.dataset.freq), btn)));
+      document.getElementById("playPhraseBtn").addEventListener("click", () => {
+        [0, 2, 3, 5, 4, 3, 2, 5].forEach((idx, i) => {
+          setTimeout(() => { const b = keyBtns[idx]; if (b) playNote(parseFloat(b.dataset.freq), b); }, i * 210);
+        });
+      });
+
+      /* ======================================================================
+         5. ARCHIVAL PAPER STOCKS, BILINGUAL TOGGLE, FILTERS & QUICK INDEX
+         ====================================================================== */
+      function setStock(stock) {
+        if (stock === "cotton") document.documentElement.removeAttribute("data-stock");
+        else document.documentElement.setAttribute("data-stock", stock);
+        document.querySelectorAll(".stock-dot").forEach((d) => d.classList.toggle("active", d.dataset.stock === stock));
+        VoFig.render();
+      }
+      document.querySelectorAll(".stock-dot").forEach((d) => d.addEventListener("click", () => setStock(d.dataset.stock)));
+
+      let currentLang = "zh";
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+        document.getElementById("langToggleBtn").textContent = lang === "en" ? "中文" : "EN";
+        document.querySelectorAll("[data-zh][data-en]").forEach((el) => {
+          el.innerHTML = el.getAttribute(`data-${lang}`);
+        });
+        BenchmarkFig.updatePlannerText();
+        updateRibbonText();
+      }
+      document.getElementById("langToggleBtn").addEventListener("click", () => applyLanguage(currentLang === "zh" ? "en" : "zh"));
+
+      document.getElementById("paperToggleBtn").addEventListener("click", (e) => {
+        const on = document.body.classList.toggle("drafting-paper");
+        e.currentTarget.classList.toggle("active", on);
+      });
+
+      document.getElementById("copyEmailChip").addEventListener("click", () => {
+        const chip = document.getElementById("copyEmailChip");
+        const txt = document.getElementById("emailChipText");
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("sthfornothing@sjtu.edu.cn").catch(() => {});
+        chip.classList.add("copied");
+        txt.textContent = currentLang === "en" ? "Copied ✓ sthfornothing@sjtu.edu.cn" : "已复制 ✓ sthfornothing@sjtu.edu.cn";
+        setTimeout(() => { chip.classList.remove("copied"); txt.textContent = "sthfornothing@sjtu.edu.cn"; }, 2000);
+      });
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const f = btn.dataset.filter;
+          document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".project-item").forEach((c) => c.classList.toggle("hidden", f !== "all" && c.dataset.cat !== f));
+        });
+      });
+
+      // Quiet Quick Index (⌘K or /)
+      const QuickIndex = (() => {
+        const backdrop = document.getElementById("indexBackdrop");
+        const input = document.getElementById("indexInput");
+        const list = document.getElementById("indexList");
+
+        const items = [
+          { name: "01 · 当前研究：动态避障同场对照实验 (Fig. 1 & Fig. 2)", cat: "SECTION", run: () => go("research") },
+          { name: "02 · 精选项目与 GitHub 早期历史", cat: "SECTION", run: () => go("projects") },
+          { name: "03 · 教育背景与技术栈 (SJTU SPEIT)", cat: "SECTION", run: () => go("background") },
+          { name: "04 · 研究之外：法式略章展柜 & Vocaloid 示波器", cat: "SECTION", run: () => go("beyond") },
+          { name: "纸张底色：棉白图纸 (Cotton)", cat: "PAPER", run: () => setStock("cotton") },
+          { name: "纸张底色：法式浅蓝晒 (Cyanotype)", cat: "PAPER", run: () => setStock("blueprint") },
+          { name: "纸张底色：典藏米黄 (Archival Sepia)", cat: "PAPER", run: () => setStock("sepia") },
+          { name: "切换页面语言 (中文 / English)", cat: "PREF", run: () => applyLanguage(currentLang === "zh" ? "en" : "zh") },
+          { name: "复制联系邮箱 (sthfornothing@sjtu.edu.cn)", cat: "CONTACT", run: () => document.getElementById("copyEmailChip").click() },
+          { name: "打印或另存为 PDF", cat: "EXPORT", run: () => window.print() },
+          { name: "打开 GitHub (@shushuyang231)", cat: "LINK", run: () => window.open("https://github.com/shushuyang231", "_blank", "noopener") },
+          { name: "在线试玩《雪闭校园》(ModelScope)", cat: "PLAY", run: () => window.open("https://modelscope.cn/studios/shushuyang231/snowbound-school-mystery/summary", "_blank", "noopener") }
+        ];
+
+        let filtered = [...items], sel = 0;
+        const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+        function render() {
+          list.innerHTML = "";
+          filtered.forEach((it, i) => {
+            const b = document.createElement("button");
+            b.className = "index-item" + (i === sel ? " selected" : "");
+            b.innerHTML = `<span>${it.name}</span><span class="index-cat">${it.cat}</span>`;
+            b.addEventListener("click", () => { it.run(); close(); });
+            b.addEventListener("mouseenter", () => { sel = i; updateSel(); });
+            list.appendChild(b);
+          });
+        }
+        function updateSel() { Array.from(list.children).forEach((el, i) => el.classList.toggle("selected", i === sel)); }
+        function open() { backdrop.classList.add("open"); input.value = ""; filtered = [...items]; sel = 0; render(); setTimeout(() => input.focus(), 30); }
+        function close() { backdrop.classList.remove("open"); }
+
+        input.addEventListener("input", () => {
+          const q = input.value.trim().toLowerCase();
+          filtered = items.filter((it) => it.name.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q));
+          sel = 0; render();
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % Math.max(1, filtered.length); updateSel(); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + filtered.length) % Math.max(1, filtered.length); updateSel(); }
+          else if (e.key === "Enter" && filtered[sel]) { e.preventDefault(); filtered[sel].run(); close(); }
+          else if (e.key === "Escape") close();
+        });
+        backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+        return { open, close, isOpen: () => backdrop.classList.contains("open") };
+      })();
+
+      document.getElementById("indexOpenBtn").addEventListener("click", () => QuickIndex.open());
+      window.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); QuickIndex.isOpen() ? QuickIndex.close() : QuickIndex.open(); }
+        else if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); QuickIndex.open(); }
+        else if (e.key === "Escape" && QuickIndex.isOpen()) QuickIndex.close();
+      });
+
+      // Scroll progress + Active nav + Left Folio Rail sync
+      const progress = document.getElementById("readProgress");
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const railLinks = Array.from(document.querySelectorAll(".folio-dot-link"));
+      const trackIds = ["top", "research", "projects", "background", "beyond"];
+      const trackEls = trackIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+      window.addEventListener("scroll", () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progress.style.transform = `scaleX(${clamp(window.scrollY / max, 0, 1)})`;
+        const mid = window.scrollY + 200;
+        let cur = "top";
+        trackEls.forEach((s) => { if (s.offsetTop <= mid) cur = s.id; });
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${cur}`));
+        railLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${cur}`));
+      }, { passive: true });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".fade-in").forEach((el) => io.observe(el));
+    })();
+  </script>
+</body>
+</html>
