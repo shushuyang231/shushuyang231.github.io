@@ -241,6 +241,7 @@
       color: var(--ink);
       text-decoration: none !important;
     }
+    .site-brand:hover { color: var(--cobalt); }
 
     /* Engraved Bookplate Avatar Medallion in Top Bar */
     .monogram {
@@ -1990,7 +1991,7 @@
 
           <div class="skill-row">
             <div class="skill-cat" data-zh="语言能力" data-en="Languages">语言能力</div>
-            <div class="skill-items" data-zh="中文（母语） · English（CET-4 646/710） · Français（Early B1）" data-en="Chinese (Native) · English (CET-4, 646/710) · French (Early B1)">中文（母语） · English（CET-4 646/710） · Français（Early B1）</div>
+            <div class="skill-items" data-zh="中文（母语） · English（CET-6 635/710） · Français（Early B1）" data-en="Chinese (Native) · English (CET-6, 635/710) · French (Early B1)">中文（母语） · English（CET-6 635/710） · Français（Early B1）</div>
           </div>
         </div>
       </div>
@@ -3048,15 +3049,16 @@
       const trackIds = ["top", "research", "projects", "background", "beyond"];
       const trackEls = trackIds.map((id) => document.getElementById(id)).filter(Boolean);
 
-      window.addEventListener("scroll", () => {
+      function syncScroll() {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         progress.style.transform = `scaleX(${clamp(window.scrollY / max, 0, 1)})`;
-        const mid = window.scrollY + 200;
         let cur = "top";
-        trackEls.forEach((s) => { if (s.offsetTop <= mid) cur = s.id; });
+        trackEls.forEach((s) => { if (s.getBoundingClientRect().top <= 180) cur = s.id; });
         navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${cur}`));
         railLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${cur}`));
-      }, { passive: true });
+      }
+      window.addEventListener("scroll", syncScroll, { passive: true });
+      syncScroll();
 
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
